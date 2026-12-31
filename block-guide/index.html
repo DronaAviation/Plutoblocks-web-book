@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlutoBlocks V4 | Master Guide V1</title>
+    <link rel="icon" type="image/png" href="./gbassets/logo.png">
+    <link href="./style.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <aside id="sidebar" class="rail" aria-label="Guide contents">
+        <div class="brand">
+            <img src="gbassets/logo.png" alt="">
+            <div>
+                <h1>PlutoBlocks V4</h1>
+                <p>Master Guide V1</p>
+            </div>
+        </div>
+        <a href="../" class="book-link">&larr; Project book</a>
+        <p class="rail-label">Blocks</p>
+        <nav aria-label="Block categories">
+            <a href="#Core" class="sidebar-item"><span class="tile" style="--family: #9C7EF1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 3-3 3 3"/><path d="M13 18H7a2 2 0 0 1-2-2V6"/><path d="m22 15-3 3-3-3"/><path d="M11 6h6a2 2 0 0 1 2 2v10"/></svg></span>Core Blocks</a>
+            <a href="#LED" class="sidebar-item"><span class="tile" style="--family: #F9E04B"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></span>LED</a>
+            <a href="#Function" class="sidebar-item"><span class="tile" style="--family: #FE9AB2"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><path d="M9 17c2 0 2.8-1 2.8-2.8V10c0-2 1-3.3 3.2-3"/><path d="M9 11.2h5.7"/></svg></span>Create Function</a>
+            <a href="#Timer" class="sidebar-item"><span class="tile" style="--family: #7DDAFE"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg></span>Timer</a>
+            <a href="#Peripheral" class="sidebar-item"><span class="tile" style="--family: #B2FFE6"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 19a1 1 0 0 1-1-1v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a1 1 0 0 1-1 1z"/><path d="M17 21v-2"/><path d="M19 14V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V10"/><path d="M21 21v-2"/><path d="M3 5V3"/><path d="M4 10a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2z"/><path d="M7 5V3"/></svg></span>Peripheral</a>
+            <a href="#Command" class="sidebar-item"><span class="tile" style="--family: #48F1B0"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22h20"/><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"/></svg></span>Command</a>
+            <a href="#Motor" class="sidebar-item"><span class="tile" style="--family: #FF9D5C"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618l1.45-5.412Z"/><path d="M12 12v.01"/></svg></span>Motor</a>
+            <a href="#Remote" class="sidebar-item"><span class="tile" style="--family: #F7D3BA"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg></span>Remote Control</a>
+            <a href="#Sensor" class="sidebar-item"><span class="tile" style="--family: #FEE2A3"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span>Sensor</a>
+            <a href="#State" class="sidebar-item"><span class="tile" style="--family: #C0FBB6"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg></span>Current State</a>
+            <a href="#Desired" class="sidebar-item"><span class="tile" style="--family: #F7BAF3"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="22" x2="18" y1="12" y2="12"/><line x1="6" x2="2" y1="12" y2="12"/><line x1="12" x2="12" y1="6" y2="2"/><line x1="12" x2="12" y1="22" y2="18"/></svg></span>Desired State</a>
+            <a href="#Mode" class="sidebar-item"><span class="tile" style="--family: #668FFF"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="15" cy="12" r="3"/><rect width="20" height="14" x="2" y="5" rx="7"/></svg></span>Flight Mode</a>
+            <a href="#Status" class="sidebar-item"><span class="tile" style="--family: #F5AEA3"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/><path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></span>Flight Status</a>
+            <a href="#Console" class="sidebar-item"><span class="tile" style="--family: #E3E7FF"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 11 2-2-2-2"/><path d="M11 13h4"/><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/></svg></span>Console</a>
+            <a href="#Logic" class="sidebar-item"><span class="tile" style="--family: #9C7EF1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg></span>Logic</a>
+            <a href="#Loops" class="sidebar-item"><span class="tile" style="--family: #DC77FB"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 3-3 3 3"/><path d="M13 18H7a2 2 0 0 1-2-2V6"/><path d="m22 15-3 3-3-3"/><path d="M11 6h6a2 2 0 0 1 2 2v10"/></svg></span>Loops</a>
+            <a href="#Math" class="sidebar-item"><span class="tile" style="--family: #B8F25C"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></span>Math</a>
+            <a href="#Variables" class="sidebar-item"><span class="tile" style="--family: #A1B7FD"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21s-4-3-4-9 4-9 4-9"/><path d="M16 3s4 3 4 9-4 9-4 9"/><line x1="15" x2="9" y1="9" y2="15"/><line x1="9" x2="15" y1="9" y2="15"/></svg></span>Variables</a>
+            <a href="#Oled" class="sidebar-item"><span class="tile" style="--family: #5CB8FF"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></span>OLED Display</a>
+            <a href="#Ranging" class="sidebar-item"><span class="tile" style="--family: #66F5FF"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><path d="M12 18h.01"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/></svg></span>Ranging Sensors</a>
+            <a href="#NeoPixel" class="sidebar-item"><span class="tile" style="--family: #309090"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 17a10 10 0 0 0-20 0"/><path d="M6 17a6 6 0 0 1 12 0"/><path d="M10 17a2 2 0 0 1 4 0"/></svg></span>NeoPixel</a>
+        </nav>
+        <button type="button" onclick="exportToPDF()" class="pdf-button" id="pdfBtn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Save as PDF</button>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <header class="topbar">
+        <span>PlutoBlocks V4</span>
+        <button type="button" id="menuBtn" aria-label="Menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+    </header>
+
+    <main>
+        <div class="content">
+                <div class="print-title">
+                    <img src="gbassets/logo.png" alt="">
+                    <div><strong>PlutoBlocks V4</strong><span>Master Guide V1</span></div>
+                </div>
+                <section id="Core">
+                    <h2 class="section-title"><span class="tile" style="--family: #9C7EF1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 3-3 3 3"/><path d="M13 18H7a2 2 0 0 1-2-2V6"/><path d="m22 15-3 3-3-3"/><path d="M11 6h6a2 2 0 0 1 2 2v10"/></svg></span>Core Blocks</h2>
+                    <p class="intro">Every program is built from these four blocks.</p>
+                    <img src="gbassets/editor_overview.png" alt="The PlutoBlocks V4 editor: block categories on the left, and a program on the canvas" class="editor-shot">
+                    <div class="cards">
+                        <article class="card">
+                            <img src="gbassets/32.png" alt="Receiver mode Wi-Fi or phone app block" style="width: 295px;">
+                            <p>Chooses how Pluto gets its flying commands: phone app, radio controller or ELRS receiver.</p>
+                            <p class="tip"><span>Tip:</span> Pick “Wi-Fi or phone app” to fly with the Pluto app.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/33.png" alt="On start … block" style="width: 141px;">
+                            <p>Runs once when Developer Mode is turned on, before the loop begins.</p>
+                            <p class="tip"><span>Tip:</span> Set up timers, lasers or the OLED here.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/34.png" alt="Loop every 100 ms … block" style="width: 180px;">
+                            <p>Runs again and again while Developer Mode is on.</p>
+                            <p class="tip"><span>Tip:</span> Use 100 ms to run ten times a second. Go no lower if the loop prints.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/35.png" alt="On stop … block" style="width: 141px;">
+                            <p>Runs once when Developer Mode is turned off.</p>
+                            <p class="tip"><span>Tip:</span> Turn your LEDs off here.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 2. LED Control -->
+                <section id="LED">
+                    <h2 class="section-title"><span class="tile" style="--family: #F9E04B"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></span>LED Control</h2>
+                    <p class="intro">Control Pluto’s red, green and blue lights.</p>
+                    <div class="cards">
+                        <article class="card">
+                            <img src="gbassets/36.png" alt="Red LED on block" style="width: 156px;">
+                            <p>Turns the red LED on or off, or toggles it.</p>
+                            <p class="tip"><span>Tip:</span> Show a low battery warning.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/37.png" alt="Green LED on block" style="width: 169px;">
+                            <p>Turns the green LED on or off, or toggles it.</p>
+                            <p class="tip"><span>Tip:</span> Show that Pluto is ready to fly.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/38.png" alt="Blue LED on block" style="width: 159px;">
+                            <p>Turns the blue LED on or off, or toggles it.</p>
+                            <p class="tip"><span>Tip:</span> Use toggle in the loop to make it blink.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 3. Create Function -->
+                <section id="Function">
+                    <h2 class="section-title"><span class="tile" style="--family: #FE9AB2"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><path d="M9 17c2 0 2.8-1 2.8-2.8V10c0-2 1-3.3 3.2-3"/><path d="M9 11.2h5.7"/></svg></span>Create Function</h2>
+                    <p class="intro">Name a set of blocks once, then use it anywhere.</p>
+                    <div class="cards">
+                        <article class="card">
+                            <img src="gbassets/create_function_1.png" alt="Function myFunction1 … block" style="width: 197px;">
+                            <p>Gives a name to a stack of blocks, so you can use it anywhere.</p>
+                            <p class="tip"><span>Tip:</span> Put your safety checks in one function.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/create_function_2.png" alt="Call myFunction1 block" style="width: 155px;">
+                            <p>Runs the function with this name.</p>
+                            <p class="tip"><span>Tip:</span> Call the same light pattern from two places.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/create_function_3.png" alt="C++ code // Write C++ code here; block" style="width: 284px;">
+                            <p>Adds your own C++ to the program, exactly as typed.</p>
+                            <p class="tip"><span>Tip:</span> Use it when no block does what you need.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 4. Timer -->
+                <section id="Timer">
+                    <h2 class="section-title"><span class="tile" style="--family: #7DDAFE"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg></span>Timer</h2>
+                    <p class="intro">Make things happen after a delay, or again and again.</p>
+                    <div class="cards">
+                        <article class="card wide">
+                            <img src="gbassets/timer_1.png" alt="Set timer Timer1 to 1000 ms, repeating true block" style="width: 432px;">
+                            <p>Starts a countdown in milliseconds, once or repeating. Use it in On start.</p>
+                            <p class="tip"><span>Tip:</span> 1000, repeating, runs out once a second.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/timer_2.png" alt="Restart timer Timer1 block" style="width: 202px;">
+                            <p>Starts the countdown again from the beginning.</p>
+                            <p class="tip"><span>Tip:</span> Restart it each time a stick moves.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/timer_3.png" alt="Timer Timer1 has run out block" style="width: 239px;">
+                            <p>True when the countdown has finished.</p>
+                            <p class="tip"><span>Tip:</span> Land when a 5-second timer runs out.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 5. Peripheral -->
+                <section id="Peripheral">
+                    <h2 class="section-title"><span class="tile" style="--family: #B2FFE6"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 19a1 1 0 0 1-1-1v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a1 1 0 0 1-1 1z"/><path d="M17 21v-2"/><path d="M19 14V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V10"/><path d="M21 21v-2"/><path d="M3 5V3"/><path d="M4 10a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2z"/><path d="M7 5V3"/></svg></span>Peripheral Control</h2>
+                    <p class="intro">Read sensors, and control servos and other parts you add.</p>
+                    <div class="cards">
+                        <article class="card">
+                            <img src="gbassets/peripheral_1.png" alt="Read analog pin 1 block" style="width: 183px;">
+                            <p>Gives the analog reading on a pin.</p>
+                            <p class="tip"><span>Tip:</span> Read a light sensor.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/peripheral_2.png" alt="Set pin 1 to low block" style="width: 204px;">
+                            <p>Sets a pin high or low, or toggles it.</p>
+                            <p class="tip"><span>Tip:</span> Switch an LED you have added.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/peripheral_5.png" alt="Set servo pin 1 to 1000 µs block" style="width: 274px;">
+                            <p>Moves a servo by sending a pulse in microseconds.</p>
+                            <p class="tip"><span>Tip:</span> 1500 is the middle position.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/peripheral_3.png" alt="Read pin 1 block" style="width: 142px;">
+                            <p>Gives 1 when a pin is high and 0 when it is low.</p>
+                            <p class="tip"><span>Tip:</span> Check if a button is pressed.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/peripheral_4.png" alt="Set PWM pin 1 to 0 % duty cycle block" style="width: 317px;">
+                            <p>Sets how much of the time a pin is on, from 0 to 100%.</p>
+                            <p class="tip"><span>Tip:</span> Dim an LED with 50%.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 6. Command -->
+                <section id="Command">
+                    <h2 class="section-title"><span class="tile" style="--family: #48F1B0"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22h20"/><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"/></svg></span>Flight Command</h2>
+                    <p class="intro">Take off, land, flip, and start or stop the motors.</p>
+                    <div class="cards">
+                        <article class="card">
+                            <img src="gbassets/command_1.png" alt="Take off to 150 cm block" style="width: 178px;">
+                            <p>Lifts off and climbs to this height, from 100 to 250 cm.</p>
+                            <p class="tip"><span>Tip:</span> 150 rises to about 1.5 m.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/command_2.png" alt="Land at speed 105 block" style="width: 174px;">
+                            <p>Comes down and lands. A bigger number is faster.</p>
+                            <p class="tip"><span>Tip:</span> 105 gives a gentle landing.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/command_3.png" alt="Arm block" style="width: 89px;">
+                            <p>Powers up the motors, and gives true or false.</p>
+                            <p class="tip"><span>Tip:</span> If Arm, then take off.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/command_4.png" alt="Flip backwards block" style="width: 142px;">
+                            <p>Does a backflip in the air. It needs plenty of room.</p>
+                            <p class="tip"><span>Tip:</span> Flip after taking off.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/command_5.png" alt="Disarm block" style="width: 218px;">
+                            <p>Stops the motors at once, even in the air.</p>
+                            <p class="tip"><span>Tip:</span> Disarm if Pluto has crashed.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 7. Motor -->
+                <section id="Motor">
+                    <h2 class="section-title"><span class="tile" style="--family: #FF9D5C"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618l1.45-5.412Z"/><path d="M12 12v.01"/></svg></span>Motor Drive</h2>
+                    <p class="intro">Set the speed of each motor. M1 and M2 can also change direction.</p>
+                    <div class="cards">
+                        <article class="card">
+                            <img src="gbassets/motor_1.png" alt="Set motor M1 to 1000 turning clockwise block" style="width: 354px;">
+                            <p>Sets the speed of M1, from 1000 (stopped) to 2000 (full), and its direction.</p>
+                            <p class="tip"><span>Tip:</span> Drive a wheel forwards and backwards.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/motor_2.png" alt="Set motor M2 to 1000 turning clockwise block" style="width: 357px;">
+                            <p>Sets the speed of M2, from 1000 (stopped) to 2000 (full), and its direction.</p>
+                            <p class="tip"><span>Tip:</span> Pair it with M1 to steer a rover.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/motor_3.png" alt="Set motor M5 to 1000 block" style="width: 210px;">
+                            <p>Sets the speed of M5, from 1000 (stopped) to 2000 (full).</p>
+                            <p class="tip"><span>Tip:</span> Use 1200 to spin the propeller slowly.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/motor_4.png" alt="Set motor M6 to 1000 block" style="width: 210px;">
+                            <p>Sets the speed of M6, from 1000 (stopped) to 2000 (full).</p>
+                            <p class="tip"><span>Tip:</span> Speed it up a little at a time.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/motor_5.png" alt="Set motor M7 to 1000 block" style="width: 210px;">
+                            <p>Sets the speed of M7, from 1000 (stopped) to 2000 (full).</p>
+                            <p class="tip"><span>Tip:</span> Test one propeller on its own.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/motor_6.png" alt="Set motor M8 to 1000 block" style="width: 210px;">
+                            <p>Sets the speed of M8, from 1000 (stopped) to 2000 (full).</p>
+                            <p class="tip"><span>Tip:</span> Compare it with another motor.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 8. Remote Control -->
+                <section id="Remote">
+                    <h2 class="section-title"><span class="tile" style="--family: #F7D3BA"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg></span>Remote Control</h2>
+                    <p class="intro">Read the control sticks, or move them from your program.</p>
+                    <div class="cards">
+                        <article class="card">
+                            <img src="gbassets/remote_1.png" alt="Roll stick block" style="width: 104px;">
+                            <p>Gives the roll stick position, from 1000 to 2000.</p>
+                            <p class="tip"><span>Tip:</span> 1500 means the stick is in the middle.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/remote_2.png" alt="Pitch stick block" style="width: 113px;">
+                            <p>Gives the pitch stick position, from 1000 to 2000.</p>
+                            <p class="tip"><span>Tip:</span> Light an LED when you push forward.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/remote_4.png" alt="Throttle stick block" style="width: 129px;">
+                            <p>Gives the throttle stick position, from 1000 to 2000.</p>
+                            <p class="tip"><span>Tip:</span> Show it on the OLED.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/remote_3.png" alt="Yaw stick block" style="width: 108px;">
+                            <p>Gives the yaw stick position, from 1000 to 2000.</p>
+                            <p class="tip"><span>Tip:</span> Start an action when you twist the stick.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/remote_6.png" alt="Set roll stick to 1000 block" style="width: 203px;">
+                            <p>Moves the roll stick for you, to tilt Pluto sideways.</p>
+                            <p class="tip"><span>Tip:</span> 1500 is the middle.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/remote_5.png" alt="Set pitch stick to 1000 block" style="width: 215px;">
+                            <p>Moves the pitch stick for you, to tilt Pluto forward or back.</p>
+                            <p class="tip"><span>Tip:</span> 1500 is the middle.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/remote_8.png" alt="Set throttle stick to 1000 block" style="width: 230px;">
+                            <p>Moves the throttle stick for you, to climb or sink.</p>
+                            <p class="tip"><span>Tip:</span> 1500 is the middle.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/remote_7.png" alt="Set yaw stick to 1000 block" style="width: 210px;">
+                            <p>Moves the yaw stick for you, to turn Pluto on the spot.</p>
+                            <p class="tip"><span>Tip:</span> 1500 is the middle.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 9. Sensor -->
+                <section id="Sensor">
+                    <h2 class="section-title"><span class="tile" style="--family: #FEE2A3"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span>Sensor Data</h2>
+                    <p class="intro">Read Pluto’s motion, magnetic field, air pressure and battery.</p>
+                    <div class="cards">
+                        <article class="card">
+                            <img src="gbassets/sensor_1.png" alt="Acceleration x (cm/s²) block" style="width: 218px;">
+                            <p>Gives the acceleration on one axis, or the overall strength.</p>
+                            <p class="tip"><span>Tip:</span> Shake Pluto and watch the strength jump.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/sensor_2.png" alt="Turning speed x (0.1°/s) block" style="width: 227px;">
+                            <p>Gives how fast Pluto is turning, in tenths of a degree per second.</p>
+                            <p class="tip"><span>Tip:</span> 900 means 90 degrees a second.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/sensor_3.png" alt="Magnetic field x (µT) block" style="width: 204px;">
+                            <p>Gives the magnetic field strength on one axis.</p>
+                            <p class="tip"><span>Tip:</span> Bring a magnet close and watch it change.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/sensor_4.png" alt="Barometer pressure (100 × millibar) block" style="width: 315px;">
+                            <p>Gives the air pressure or temperature, multiplied by 100.</p>
+                            <p class="tip"><span>Tip:</span> 2550 means 25.5 °C.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/sensor_5.png" alt="Battery voltage (mV) block" style="width: 209px;">
+                            <p>Gives the battery voltage, current, charge used, charge left or estimated capacity.</p>
+                            <p class="tip"><span>Tip:</span> 3700 mV means 3.7 V.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 10. Current State -->
+                <section id="State">
+                    <h2 class="section-title"><span class="tile" style="--family: #C0FBB6"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg></span>Current State</h2>
+                    <p class="intro">Find out Pluto’s tilt, direction and height right now.</p>
+                    <div class="cards">
+                        <article class="card">
+                            <img src="gbassets/current_1.png" alt="Current roll (°) block" style="width: 136px;">
+                            <p>Gives how far Pluto is tilted left or right.</p>
+                            <p class="tip"><span>Tip:</span> 0 means level.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/current_2.png" alt="Current pitch (°) block" style="width: 148px;">
+                            <p>Gives how far Pluto is tilted forward or back.</p>
+                            <p class="tip"><span>Tip:</span> 0 means level.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/current_3.png" alt="Current yaw (°) block" style="width: 142px;">
+                            <p>Gives which way Pluto is facing.</p>
+                            <p class="tip"><span>Tip:</span> 90 is a quarter turn from 0.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/current_4.png" alt="Current height (cm) block" style="width: 167px;">
+                            <p>Gives the height above where Pluto took off.</p>
+                            <p class="tip"><span>Tip:</span> Light an LED above 150 cm.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/current_5.png" alt="Phone heading (°) block" style="width: 158px;">
+                            <p>Gives which way the phone is pointing, from 0 to 360 degrees.</p>
+                            <p class="tip"><span>Tip:</span> Turn Pluto to match your phone.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 11. Desired State -->
+                <section id="Desired">
+                    <h2 class="section-title"><span class="tile" style="--family: #F7BAF3"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="22" x2="18" y1="12" y2="12"/><line x1="6" x2="2" y1="12" y2="12"/><line x1="12" x2="12" y1="6" y2="2"/><line x1="12" x2="12" y1="22" y2="18"/></svg></span>Desired State</h2>
+                    <p class="intro">Tell Pluto which tilt, direction or height to hold.</p>
+                    <div class="cards">
+                        <article class="card">
+                            <img src="gbassets/desired_1.png" alt="Set desired roll to 0° block" style="width: 218px;">
+                            <p>Tilts sideways to this angle and holds it, from -180 to 180 degrees.</p>
+                            <p class="tip"><span>Tip:</span> 10 leans a little to one side.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/desired_2.png" alt="Set desired pitch to 0° block" style="width: 230px;">
+                            <p>Tilts forward or back to this angle and holds it, from -90 to 90 degrees.</p>
+                            <p class="tip"><span>Tip:</span> 10 leans a little.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/desired_3.png" alt="Set desired yaw to 0° block" style="width: 224px;">
+                            <p>Turns to face this direction, from 0 to 360 degrees.</p>
+                            <p class="tip"><span>Tip:</span> 90 is a quarter turn from 0.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/desired_4.png" alt="Set desired height to 0 cm block" style="width: 249px;">
+                            <p>Climbs or sinks to this height above the ground and holds it.</p>
+                            <p class="tip"><span>Tip:</span> 100 holds at 1 m.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 12. Flight Mode -->
+                <section id="Mode">
+                    <h2 class="section-title"><span class="tile" style="--family: #668FFF"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="15" cy="12" r="3"/><rect width="20" height="14" x="2" y="5" rx="7"/></svg></span>Flight Mode</h2>
+                    <p class="intro">Check which flight mode is on.</p>
+                    <div class="cards">
+                        <article class="card">
+                            <img src="gbassets/flight_1.png" alt="Headfree mode is on block" style="width: 185px;">
+                            <p>True in headfree mode, where Pluto follows the sticks whichever way it faces.</p>
+                            <p class="tip"><span>Tip:</span> Turn on the red LED in this mode.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/flight_2.png" alt="Throttle mode is on block" style="width: 176px;">
+                            <p>True in throttle mode, where the sticks mainly control height and power.</p>
+                            <p class="tip"><span>Tip:</span> Turn on the blue LED in this mode.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 13. Flight Status -->
+                <section id="Status">
+                    <h2 class="section-title"><span class="tile" style="--family: #F5AEA3"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/><path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></span>Flight Status</h2>
+                    <p class="intro">Check if Pluto is armed, safe to fly, or in trouble.</p>
+                    <div class="cards">
+                        <article class="card">
+                            <img src="gbassets/flight_status_1.png" alt="Is armed block" style="width: 114px;">
+                            <p>True when the motors are powered up.</p>
+                            <p class="tip"><span>Tip:</span> Check this before taking off.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/flight_status_2.png" alt="Is OK to arm block" style="width: 135px;">
+                            <p>True when Pluto is ready to be armed.</p>
+                            <p class="tip"><span>Tip:</span> If OK, then arm.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/flight_status_3.png" alt="Signal is lost block" style="width: 136px;">
+                            <p>True when Pluto can no longer hear its controller.</p>
+                            <p class="tip"><span>Tip:</span> Land when the signal is lost.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/flight_status_4.png" alt="Has crashed block" style="width: 136px;">
+                            <p>True when Pluto has crashed.</p>
+                            <p class="tip"><span>Tip:</span> Disarm straight away.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/flight_status_5.png" alt="Battery is low in flight block" style="width: 190px;">
+                            <p>True when the battery runs low while flying.</p>
+                            <p class="tip"><span>Tip:</span> Land before it runs out.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/flight_status_6.png" alt="Battery is low block" style="width: 144px;">
+                            <p>True when the battery is low while Pluto is resting.</p>
+                            <p class="tip"><span>Tip:</span> Turn on the red LED.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 14. Console -->
+                <section id="Console">
+                    <h2 class="section-title"><span class="tile" style="--family: #E3E7FF"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 11 2-2-2-2"/><path d="M11 13h4"/><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/></svg></span>Console</h2>
+                    <p class="intro">Show messages and values in the Pluto Monitor.</p>
+                    <div class="cards">
+                        <article class="card">
+                            <img src="gbassets/console_1.png" alt="Print text block" style="width: 138px;">
+                            <p>Shows text in the Pluto Monitor.</p>
+                            <p class="tip"><span>Tip:</span> Print “ready” in On start.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/console_2.png" alt="Print text and … block" style="width: 206px;">
+                            <p>Shows text and a value in the Pluto Monitor.</p>
+                            <p class="tip"><span>Tip:</span> Print the current height.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 15. Logic -->
+                <section id="Logic">
+                    <h2 class="section-title"><span class="tile" style="--family: #9C7EF1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg></span>Logic</h2>
+                    <p class="intro">Make decisions in your program.</p>
+                    <div class="cards">
+                        <article class="card">
+                            <img src="gbassets/logic_1.png" alt="if … do … block" style="width: 141px;">
+                            <p>Runs the blocks inside only when something is true.</p>
+                            <p class="tip"><span>Tip:</span> If the battery is low, land.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/logic_3.png" alt="… and … block" style="width: 182px;">
+                            <p>Joins two conditions with “and” or “or”.</p>
+                            <p class="tip"><span>Tip:</span> Is armed and signal is lost.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/logic_2.png" alt="… = … block" style="width: 179px;">
+                            <p>Compares two values.</p>
+                            <p class="tip"><span>Tip:</span> Is the height greater than 100?</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/logic_4.png" alt="not … block" style="width: 114px;">
+                            <p>Swaps true and false.</p>
+                            <p class="tip"><span>Tip:</span> Not armed.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/logic_5.png" alt="true block" style="width: 118px;">
+                            <p>A true or false value.</p>
+                            <p class="tip"><span>Tip:</span> Set a flag to true.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/logic_6.png" alt="null block" style="width: 72px;">
+                            <p>An empty value.</p>
+                            <p class="tip"><span>Tip:</span> Check if something has no value.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/logic_7.png" alt="test … if true … if false … block" style="width: 142px;">
+                            <p>Gives one of two values, depending on a test.</p>
+                            <p class="tip"><span>Tip:</span> 100 if armed, otherwise 0.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 16. Loops -->
+                <section id="Loops">
+                    <h2 class="section-title"><span class="tile" style="--family: #DC77FB"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 3-3 3 3"/><path d="M13 18H7a2 2 0 0 1-2-2V6"/><path d="m22 15-3 3-3-3"/><path d="M11 6h6a2 2 0 0 1 2 2v10"/></svg></span>Loops</h2>
+                    <p class="intro">Repeat blocks without copying them.</p>
+                    <div class="cards">
+                        <article class="card">
+                            <img src="gbassets/loops_3.png" alt="count with i from 1 to 10 by 1 do … block" style="width: 376px;">
+                            <p>Counts between two numbers and runs the blocks each time.</p>
+                            <p class="tip"><span>Tip:</span> Light NeoPixel LEDs one by one.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/loops_2.png" alt="repeat while … do … block" style="width: 192px;">
+                            <p>Repeats blocks while something is true, or until it is.</p>
+                            <p class="tip"><span>Tip:</span> Repeat until a count reaches 10.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/loops_1.png" alt="repeat 10 times do … block" style="width: 187px;">
+                            <p>Repeats blocks a set number of times.</p>
+                            <p class="tip"><span>Tip:</span> Repeat 10 times.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/loops_4.png" alt="break out of loop block" style="width: 187px;">
+                            <p>Leaves a loop early, or skips to its next turn.</p>
+                            <p class="tip"><span>Tip:</span> Stop looping when a flag is true.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 17. Math -->
+                <section id="Math">
+                    <h2 class="section-title"><span class="tile" style="--family: #B8F25C"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></span>Math</h2>
+                    <p class="intro">Work with numbers.</p>
+                    <div class="cards">
+                        <article class="card">
+                            <img src="gbassets/math_1.png" alt="123 block" style="width: 84px;">
+                            <p>A number you type in.</p>
+                            <p class="tip"><span>Tip:</span> Use it in any number space.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/math_2.png" alt="1 + 1 block" style="width: 178px;">
+                            <p>Adds, subtracts, multiplies, divides or raises to a power.</p>
+                            <p class="tip"><span>Tip:</span> Voltage ÷ 1000 gives volts.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/math_3.png" alt="square root 9 block" style="width: 196px;">
+                            <p>Square root, absolute value, logarithms and more.</p>
+                            <p class="tip"><span>Tip:</span> The square root of 9 is 3.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/math_4.png" alt="sin 45 block" style="width: 149px;">
+                            <p>Sine, cosine, tangent and their inverses, in degrees.</p>
+                            <p class="tip"><span>Tip:</span> The sine of 90 is 1.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/math_6.png" alt="0 is even block" style="width: 182px;">
+                            <p>Checks if a number is even, odd, prime, whole, positive, negative or divisible by another.</p>
+                            <p class="tip"><span>Tip:</span> Do something on every even count.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/math_7.png" alt="round 3.1 block" style="width: 169px;">
+                            <p>Rounds to the nearest whole number, or always up or down.</p>
+                            <p class="tip"><span>Tip:</span> 3.1 rounds to 3.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/math_5.png" alt="π block" style="width: 85px;">
+                            <p>A constant such as π, e or √2.</p>
+                            <p class="tip"><span>Tip:</span> Use π to work with circles.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/math_9.png" alt="constrain 50 low 1 high 100 block" style="width: 327px;">
+                            <p>Keeps a number between a low and a high limit.</p>
+                            <p class="tip"><span>Tip:</span> Keep a motor speed in a safe range.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/math_10.png" alt="random integer from 1 to 100 block" style="width: 298px;">
+                            <p>Picks a random whole number between two limits.</p>
+                            <p class="tip"><span>Tip:</span> Pick 1 to 6, like a dice.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/math_11.png" alt="random fraction block" style="width: 146px;">
+                            <p>Picks a random fraction between 0 and 1.</p>
+                            <p class="tip"><span>Tip:</span> Below 0.5 is a coin flip.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/math_12.png" alt="atan2 of X: 1 Y: 1 block" style="width: 226px;">
+                            <p>Gives the angle to a point (X, Y), from -180 to 180 degrees.</p>
+                            <p class="tip"><span>Tip:</span> X 1 and Y 1 gives 45.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/math_8.png" alt="remainder of 64 ÷ 10 block" style="width: 246px;">
+                            <p>Gives what is left over after dividing.</p>
+                            <p class="tip"><span>Tip:</span> 64 ÷ 10 leaves 4.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 18. Variables -->
+                <section id="Variables">
+                    <h2 class="section-title"><span class="tile" style="--family: #A1B7FD"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21s-4-3-4-9 4-9 4-9"/><path d="M16 3s4 3 4 9-4 9-4 9"/><line x1="15" x2="9" y1="9" y2="15"/><line x1="9" x2="15" y1="9" y2="15"/></svg></span>Variables</h2>
+                    <p class="intro">Store values to use later.</p>
+                    <div class="cards">
+                        <article class="card">
+                            <img src="gbassets/variables_1.png" alt="Create whole number… button" style="width: 145px;">
+                            <p>Makes a variable for whole numbers.</p>
+                            <p class="tip"><span>Tip:</span> Name one “count”.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/variables_2.png" alt="Create decimal… button" style="width: 109px;">
+                            <p>Makes a variable for decimal numbers.</p>
+                            <p class="tip"><span>Tip:</span> Name one “height”.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/variables_3.png" alt="Create true or false… button" style="width: 131px;">
+                            <p>Makes a variable that is true or false.</p>
+                            <p class="tip"><span>Tip:</span> Name one “isReady”.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/variables_set_int.png" alt="Set count to … block" style="width: 191px;">
+                            <p>Stores a whole number.</p>
+                            <p class="tip"><span>Tip:</span> Set count to 3.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/variables_get_int.png" alt="count block" style="width: 112px;">
+                            <p>Gives the stored whole number.</p>
+                            <p class="tip"><span>Tip:</span> Print count.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/variables_set_float.png" alt="Set height to … block" style="width: 198px;">
+                            <p>Stores a decimal number.</p>
+                            <p class="tip"><span>Tip:</span> Set height to 2.5.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/variables_get_float.png" alt="height block" style="width: 119px;">
+                            <p>Gives the stored decimal number.</p>
+                            <p class="tip"><span>Tip:</span> Print height.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/variables_set_bool.png" alt="Set isReady to … block" style="width: 205px;">
+                            <p>Stores true or false.</p>
+                            <p class="tip"><span>Tip:</span> Set isReady to true.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/variables_get_bool.png" alt="isReady block" style="width: 138px;">
+                            <p>Gives the stored true or false.</p>
+                            <p class="tip"><span>Tip:</span> If isReady, then take off.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 19. OLED Display -->
+                <section id="Oled" class="long">
+                    <h2 class="section-title"><span class="tile" style="--family: #5CB8FF"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></span>OLED Display</h2>
+                    <p class="intro">Draw text, numbers and shapes on the OLED screen.</p>
+                    <div class="cards">
+                        <article class="card wide">
+                            <img src="gbassets/oled_1.png" alt="Set up the OLED: on start show my drawing on stop show Pluto&#x27;s flight info block" style="width: 578px;">
+                            <p>Turns the OLED on, and picks what it shows on start and on stop.</p>
+                            <p class="tip"><span>Tip:</span> Put it in On start.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/oled_2.png" alt="Clear the OLED drawing block" style="width: 192px;">
+                            <p>Wipes the drawing, ready for a new one.</p>
+                            <p class="tip"><span>Tip:</span> Use it before you draw each new picture.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/oled_3.png" alt="Show the drawing on the OLED block" style="width: 234px;">
+                            <p>Sends your drawing to the screen. Nothing appears until this runs.</p>
+                            <p class="tip"><span>Tip:</span> Put it after your draw blocks.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/oled_4.png" alt="Draw text Hello at x 0 y 0 block" style="width: 314px;">
+                            <p>Writes text at a point. The screen is 128 dots wide and 64 tall.</p>
+                            <p class="tip"><span>Tip:</span> x 0, y 0 is the top-left corner.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/oled_5.png" alt="Draw number 123 at x 0 y 0 block" style="width: 327px;">
+                            <p>Writes a number at a point.</p>
+                            <p class="tip"><span>Tip:</span> Show the current height.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/oled_18.png" alt="Draw a dot at x 0 y 0 block" style="width: 246px;">
+                            <p>Lights one dot.</p>
+                            <p class="tip"><span>Tip:</span> x 64, y 32 is the middle.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="gbassets/oled_7.png" alt="Draw a line from x 0 y 0 to x 127 y 63 block" style="width: 422px;">
+                            <p>Draws a straight line between two points.</p>
+                            <p class="tip"><span>Tip:</span> 0, 0 to 127, 63 goes corner to corner.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="gbassets/oled_8.png" alt="Draw a filled box at x 0 y 0, 20 wide and 20 tall block" style="width: 490px;">
+                            <p>Draws a solid box.</p>
+                            <p class="tip"><span>Tip:</span> Make a bar that grows with height.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="gbassets/oled_9.png" alt="Draw a box outline at x 0 y 0, 20 wide and 20 tall block" style="width: 501px;">
+                            <p>Draws the edge of a box.</p>
+                            <p class="tip"><span>Tip:</span> 128 wide and 64 tall frames the screen.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/oled_10.png" alt="Draw a circle at x 64 y 32 with radius 10 block" style="width: 396px;">
+                            <p>Draws a circle around a centre point.</p>
+                            <p class="tip"><span>Tip:</span> Make a target.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="gbassets/oled_11.png" alt="Erase a box at x 0 y 0, 20 wide and 20 tall block" style="width: 458px;">
+                            <p>Wipes one part of the drawing.</p>
+                            <p class="tip"><span>Tip:</span> Clear an old number before drawing a new one.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/oled_13.png" alt="Draw round eyes looking x 0 y 0 block" style="width: 270px;">
+                            <p>Draws round eyes. The pupils move from -5 to 5.</p>
+                            <p class="tip"><span>Tip:</span> x 5 looks right.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/oled_14.png" alt="Draw dead eyes block" style="width: 147px;">
+                            <p>Draws crossed-out eyes.</p>
+                            <p class="tip"><span>Tip:</span> Show them after a crash.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="gbassets/oled_15.png" alt="Draw the sticks: throttle 1500 yaw 1500 roll 1500 pitch 1500 block" style="width: 558px;">
+                            <p>Draws two joysticks at these positions, from 1000 to 2000.</p>
+                            <p class="tip"><span>Tip:</span> Add the stick blocks to show them live.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/oled_16.png" alt="Draw the pitch line at 0° block" style="width: 238px;">
+                            <p>Draws a horizon line that moves up and down with an angle.</p>
+                            <p class="tip"><span>Tip:</span> Add Current pitch to follow Pluto.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/oled_17.png" alt="Draw the roll line at 0° block" style="width: 226px;">
+                            <p>Draws a horizon line that tilts with an angle.</p>
+                            <p class="tip"><span>Tip:</span> Add Current roll to follow Pluto.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/oled_6.png" alt="OLED shows Pluto&#x27;s flight info block" style="width: 286px;">
+                            <p>Switches between Pluto’s flight info and your drawing.</p>
+                            <p class="tip"><span>Tip:</span> Show your drawing after take off.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/oled_12.png" alt="Draw robot eyes looking x 0 y 0 block" style="width: 268px;">
+                            <p>Draws robot eyes. The pupils move from -5 to 5.</p>
+                            <p class="tip"><span>Tip:</span> x 5 looks right.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 20. Ranging Sensors -->
+                <section id="Ranging">
+                    <h2 class="section-title"><span class="tile" style="--family: #66F5FF"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><path d="M12 18h.01"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/></svg></span>Ranging Sensors</h2>
+                    <p class="intro">Measure distances and avoid obstacles with lasers. PrimusX2 only.</p>
+                    <div class="cards">
+                        <article class="card">
+                            <img src="gbassets/ranging_7.png" alt="Set up the laser sensors block" style="width: 282px;">
+                            <p>Gets the left, right, front and back lasers ready.</p>
+                            <p class="tip"><span>Tip:</span> Put it in On start.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/ranging_1.png" alt="Set up laser left to trigger at 20 cm block" style="width: 334px;">
+                            <p>Gets one laser ready, and sets its trigger distance.</p>
+                            <p class="tip"><span>Tip:</span> Front at 20 triggers within 20 cm.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="gbassets/ranging_2.png" alt="Set up obstacle avoidance at 30 cm with lasers left none none none block" style="width: 604px;">
+                            <p>Sets how far to keep from obstacles, and which lasers watch for them.</p>
+                            <p class="tip"><span>Tip:</span> Front at 30 stays 30 cm away.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/ranging_3.png" alt="Turn obstacle avoidance on block" style="width: 214px;">
+                            <p>Starts steering away from obstacles.</p>
+                            <p class="tip"><span>Tip:</span> Turn it on after take off.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/ranging_4.png" alt="Turn obstacle avoidance off block" style="width: 216px;">
+                            <p>Stops steering away from obstacles.</p>
+                            <p class="tip"><span>Tip:</span> Turn it off before landing.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/ranging_5.png" alt="Laser left sees an obstacle block" style="width: 258px;">
+                            <p>True when something is inside the laser’s trigger distance.</p>
+                            <p class="tip"><span>Tip:</span> Turn on the red LED.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/ranging_6.png" alt="Distance from laser left (cm) block" style="width: 258px;">
+                            <p>Gives the distance to the nearest obstacle, or -1 if the laser is not set up.</p>
+                            <p class="tip"><span>Tip:</span> Show it on the OLED.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 21. NeoPixel -->
+                <section id="NeoPixel" class="long">
+                    <h2 class="section-title"><span class="tile" style="--family: #309090"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 17a10 10 0 0 0-20 0"/><path d="M6 17a6 6 0 0 1 12 0"/><path d="M10 17a2 2 0 0 1 4 0"/></svg></span>NeoPixel</h2>
+                    <p class="intro">Light up an LED strip or ring. Every block except the colours needs Set up NeoPixel first. PrimusX2 only.</p>
+                    <div class="cards">
+                        <article class="card wide">
+                            <img src="gbassets/neopixel_1.png" alt="Set up NeoPixel on pin 1 with 8 LEDs, on start show my colours block" style="width: 497px;">
+                            <p>Gets a strip or ring of up to 64 LEDs ready.</p>
+                            <p class="tip"><span>Tip:</span> Put it in On start.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/neopixel_2.png" alt="NeoPixel show colour red block" style="width: 238px;">
+                            <p>Lights every LED in one colour straight away.</p>
+                            <p class="tip"><span>Tip:</span> Turn the strip red as a warning.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/neopixel_3.png" alt="NeoPixel set LED 0 to blue block" style="width: 284px;">
+                            <p>Picks the colour of one LED. The first is 0.</p>
+                            <p class="tip"><span>Tip:</span> Finish with NeoPixel show.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/neopixel_4.png" alt="NeoPixel set LEDs 0 to 3 to green block" style="width: 365px;">
+                            <p>Picks the colour of several LEDs in a row.</p>
+                            <p class="tip"><span>Tip:</span> 0 to 3 colours the first four.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/neopixel_5.png" alt="NeoPixel show block" style="width: 139px;">
+                            <p>Sends your colours to the LEDs.</p>
+                            <p class="tip"><span>Tip:</span> Put it after your set LED blocks.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/neopixel_6.png" alt="NeoPixel clear block" style="width: 137px;">
+                            <p>Turns every LED off after the next NeoPixel show.</p>
+                            <p class="tip"><span>Tip:</span> Clear before a new pattern.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/neopixel_7.png" alt="NeoPixel set brightness 50 % block" style="width: 266px;">
+                            <p>Sets the brightness of the colours you set next.</p>
+                            <p class="tip"><span>Tip:</span> 20 is easy on the eyes.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/neopixel_8.png" alt="NeoPixel show rainbow from hue 1 to 360 block" style="width: 370px;">
+                            <p>Spreads a rainbow along the LEDs.</p>
+                            <p class="tip"><span>Tip:</span> 1 to 360 is a full rainbow.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/neopixel_9.png" alt="NeoPixel show bar graph of 0 up to 255 block" style="width: 354px;">
+                            <p>Lights a bar that grows with a value, from green to red.</p>
+                            <p class="tip"><span>Tip:</span> Show the height, up to 200.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="gbassets/neopixel_10.png" alt="NeoPixel play chase in blue one step every 100 ms forwards block" style="width: 550px;">
+                            <p>Plays an animation until you stop it.</p>
+                            <p class="tip"><span>Tip:</span> Start it in On start, not in the loop.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/neopixel_11.png" alt="NeoPixel stop animation block" style="width: 195px;">
+                            <p>Stops the animation and turns the LEDs off.</p>
+                            <p class="tip"><span>Tip:</span> Stop it after landing.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/neopixel_12.png" alt="NeoPixel shows my colours block" style="width: 245px;">
+                            <p>Switches between your colours and Pluto’s flight status.</p>
+                            <p class="tip"><span>Tip:</span> Flight status shows arming and low battery.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/neopixel_13.png" alt="NeoPixel number of LEDs block" style="width: 197px;">
+                            <p>Gives how many LEDs you set up.</p>
+                            <p class="tip"><span>Tip:</span> Use it to loop over every LED.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/neopixel_14.png" alt="NeoPixel is animating block" style="width: 189px;">
+                            <p>True while an animation is playing.</p>
+                            <p class="tip"><span>Tip:</span> If not, start the next one.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/neopixel_15.png" alt="red block" style="width: 99px;">
+                            <p>A ready-made colour.</p>
+                            <p class="tip"><span>Tip:</span> Black turns an LED off.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/neopixel_16.png" alt="red 255 green 255 blue 255 block" style="width: 326px;">
+                            <p>Mixes a colour from red, green and blue, each from 0 to 255.</p>
+                            <p class="tip"><span>Tip:</span> 255, 100, 0 makes orange.</p>
+                        </article>
+                        <article class="card">
+                            <img src="gbassets/neopixel_17.png" alt="hue 0 saturation 100 brightness 100 block" style="width: 376px;">
+                            <p>Picks a colour from the colour wheel.</p>
+                            <p class="tip"><span>Tip:</span> Hue 60 at full brightness is yellow.</p>
+                        </article>
+                    </div>
+                </section>
+            <footer>&copy; 2026 Drona Aviation.</footer>
+        </div>
+    </main>
+
+    <script>
+        // --- UI INTERACTION ---
+        const menuBtn = document.getElementById('menuBtn');
+        const sidebar = document.getElementById('sidebar');
+        let isManualScrolling = false;
+        let scrollTimeout;
+
+        const setMenu = (open) => {
+            sidebar.classList.toggle('open', open);
+            menuBtn.setAttribute('aria-expanded', open);
+        };
+        menuBtn.addEventListener('click', () => setMenu(!sidebar.classList.contains('open')));
+        document.getElementById('scrim').addEventListener('click', () => setMenu(false));
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
+        // Keep the current category in view in the block list
+        const railNav = sidebar.querySelector('nav');
+        const showInRail = (link) => {
+            const top = link.offsetTop - railNav.offsetTop;
+            if (top < railNav.scrollTop || top + link.offsetHeight > railNav.scrollTop + railNav.clientHeight) {
+                railNav.scrollTop = top - railNav.clientHeight / 2;
+            }
+        };
+
+        document.querySelectorAll('.sidebar-item').forEach(link => {
+            link.addEventListener('click', (e) => {
+                isManualScrolling = true;
+                clearTimeout(scrollTimeout);
+                document.querySelectorAll('.sidebar-item').forEach(li => li.classList.remove('active'));
+                link.classList.add('active');
+                setMenu(false);
+                scrollTimeout = setTimeout(() => { isManualScrolling = false; }, 1000);
+            });
+        });
+
+        // Precise Observer
+        const observerOptions = {
+            root: null,
+            rootMargin: '-10% 0px -85% 0px',
+            threshold: 0
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            if (isManualScrolling) return;
+            const visible = entries.filter(e => e.isIntersecting);
+            if (visible.length > 0) {
+                const closest = visible.reduce((prev, curr) => {
+                    return (Math.abs(curr.boundingClientRect.top) < Math.abs(prev.boundingClientRect.top) ? curr : prev);
+                });
+                const id = closest.target.getAttribute('id');
+                document.querySelectorAll('.sidebar-item').forEach(link => {
+                    const current = link.getAttribute('href') === `#${id}`;
+                    link.classList.toggle('active', current);
+                    if (current) showInRail(link);
+                });
+            }
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => observer.observe(section));
+
+        // --- PDF: the browser's print window has "Save as PDF" ---
+        function exportToPDF() {
+            window.print();
+        }
+    </script>
+
+</body>
+
+</html>

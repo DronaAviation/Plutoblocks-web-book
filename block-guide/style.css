@@ -1,0 +1,143 @@
+/* PlutoBlocks V4 block guide. Colours, type, corners and shadows are the PlutoBlocks app's design tokens. */
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 500; font-display: swap; src: url(fonts/plus-jakarta-sans-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; font-display: swap; src: url(fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; font-display: swap; src: url(fonts/plus-jakarta-sans-latin-800-normal.woff2) format("woff2"); }
+
+:root {
+  --pb-color-frame: #2a3654;
+  --pb-color-on-frame: #ffffff;
+  --pb-color-on-frame-md: #e3e9f1;
+  --pb-color-surface: #f4f6f9;
+  --pb-color-card: #ffffff;
+  --pb-color-line: #e1e6ec;
+  --pb-color-text-hi: #142030;
+  --pb-color-text-md: #4d5969;
+  --pb-color-text-lo: #5f6b7b;
+  --pb-color-navy: #0f1a2e;
+  --pb-color-night-0: #070a18;
+  --pb-color-mint: #6fe8c4;
+  --pb-color-mint-hover: #52dcb3;
+  --pb-color-cyan: #6fcdf2;
+  --pb-color-cyan-deep: #0072b5;
+  --pb-color-amber: #f7cd74;
+  --pb-color-scrim: rgb(7 10 24 / 0.7);
+  --pb-radius-sm: 8px;
+  --pb-radius-md: 12px;
+  --pb-radius-lg: 16px;
+  --pb-shadow-press: 0 3px 0 #3fb48f;
+  --pb-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --rail: 272px;
+  --bar: 0px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--pb-color-frame); color: var(--pb-color-text-hi); font: 500 16px/1.5 "Plus Jakarta Sans", system-ui, sans-serif; }
+img, svg { display: block; }
+img { max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--pb-color-cyan-deep); outline-offset: 2px; }
+.rail :focus-visible, .topbar :focus-visible { outline-color: var(--pb-color-cyan); }
+.icon { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* The frame: brand, block categories, Save as PDF */
+.rail { position: fixed; inset: 0 auto 0 0; z-index: 50; width: var(--rail); display: flex; flex-direction: column; gap: 16px; padding: 20px 12px 16px; background: var(--pb-color-frame); color: var(--pb-color-on-frame); }
+.brand { display: flex; align-items: center; gap: 12px; padding: 0 6px; }
+.brand img { height: 44px; width: auto; }
+.brand h1 { font-size: 18px; font-weight: 800; line-height: 1.2; }
+.brand p { font-size: 14px; color: var(--pb-color-on-frame-md); }
+.book-link { align-self: flex-start; margin: -4px 0; padding: 4px 6px; border-radius: var(--pb-radius-sm); font-size: 14px; font-weight: 700; color: var(--pb-color-on-frame-md); }
+.book-link:hover { background: rgb(255 255 255 / 0.1); color: var(--pb-color-on-frame); }
+.rail-label { padding: 0 6px; margin-bottom: -6px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--pb-color-on-frame-md); }
+.rail nav { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; padding: 3px; scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.25) transparent; }
+.sidebar-item { flex: none; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 6px; border-radius: var(--pb-radius-md); font-size: 15px; font-weight: 700; transition: background-color 120ms var(--pb-ease-out); }
+.sidebar-item:hover { background: rgb(255 255 255 / 0.1); }
+.sidebar-item.active { background: #ffffff; color: var(--pb-color-text-hi); }
+.tile { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 32px; height: 32px; border: 1px solid var(--pb-color-night-0); border-radius: var(--pb-radius-sm); background: var(--family); color: var(--pb-color-night-0); }
+.pdf-button { display: flex; align-items: center; justify-content: center; gap: 8px; height: 44px; margin: 0 3px 3px; border-radius: var(--pb-radius-md); background: var(--pb-color-mint); color: var(--pb-color-navy); font-weight: 700; box-shadow: var(--pb-shadow-press); transition: background-color 120ms var(--pb-ease-out), transform 120ms var(--pb-ease-out); }
+.pdf-button:hover { background: var(--pb-color-mint-hover); }
+.pdf-button:active { transform: translateY(3px); box-shadow: none; }
+.topbar { display: none; }
+.scrim { display: none; }
+.print-title { display: none; }
+
+/* The work surface */
+main { margin: 8px 8px 8px var(--rail); min-height: calc(100vh - 16px); border-radius: var(--pb-radius-lg); background: var(--pb-color-surface); }
+.content { max-width: 1160px; margin: 0 auto; padding: 40px 32px 64px; }
+section { scroll-margin-top: calc(var(--bar) + 24px); }
+section + section { margin-top: 88px; }
+.section-title { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; font-size: 28px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; }
+.section-title .tile { width: 44px; height: 44px; border-radius: var(--pb-radius-md); }
+.section-title .icon { width: 24px; height: 24px; }
+.intro { max-width: 70ch; margin: -8px 0 24px; font-size: 18px; color: var(--pb-color-text-md); }
+.editor-shot { width: 100%; max-width: 860px; margin-bottom: 24px; border-radius: var(--pb-radius-lg); }
+
+/* A card: the block, what it does, one thing to try */
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: row dense; gap: 16px; }
+.card { padding: 24px; border-radius: var(--pb-radius-lg); background: var(--pb-color-card); }
+.card.wide { grid-column: span 2; }
+.card img { margin-bottom: 16px; }
+.card p { max-width: 60ch; }
+.tip { margin-top: 6px; font-size: 14px; color: var(--pb-color-text-lo); }
+.tip span { font-weight: 700; }
+
+footer { margin-top: 72px; font-size: 14px; color: var(--pb-color-text-lo); }
+
+@media (max-width: 1180px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) {
+  :root { --bar: 60px; }
+  .topbar { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; height: var(--bar); padding: 0 16px; background: var(--pb-color-frame); color: var(--pb-color-on-frame); font-size: 18px; font-weight: 800; }
+  .topbar button { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -10px; border-radius: var(--pb-radius-md); }
+  .topbar .icon { width: 24px; height: 24px; }
+  .rail { transform: translateX(-100%); visibility: hidden; transition: transform 320ms var(--pb-ease-out), visibility 320ms; }
+  .rail.open { transform: none; visibility: visible; }
+  .rail.open + .scrim { display: block; position: fixed; inset: 0; z-index: 45; background: var(--pb-color-scrim); }
+  main { margin: 0; border-radius: var(--pb-radius-lg) var(--pb-radius-lg) 0 0; }
+  .content { padding: 28px 16px 48px; }
+}
+@media (max-width: 640px) {
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .card.wide { grid-column: auto; }
+  .section-title { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+/* Save as PDF: a compact three-column document with its own title band and page numbers */
+@page {
+  margin: 12mm 12mm 14mm;
+  @bottom-left { content: "PlutoBlocks V4 \00B7  Master Guide V1"; font: 500 8pt "Plus Jakarta Sans", system-ui, sans-serif; color: #5f6b7b; }
+  @bottom-right { content: counter(page); font: 700 8pt "Plus Jakarta Sans", system-ui, sans-serif; color: #5f6b7b; }
+}
+@media print {
+  .rail, .topbar, .scrim { display: none !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-size: 8.5pt; line-height: 1.4; }
+  body, main { background: #ffffff; }
+  main { margin: 0; min-height: 0; border-radius: 0; }
+  .content { max-width: none; padding: 0; }
+
+  .print-title { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; padding: 16px 20px; border-radius: var(--pb-radius-md); background: var(--pb-color-frame); color: var(--pb-color-on-frame); }
+  .print-title img { height: 52px; width: auto; }
+  .print-title strong { display: block; font-size: 20pt; font-weight: 800; line-height: 1.15; }
+  .print-title span { font-size: 11pt; color: var(--pb-color-on-frame-md); }
+
+  /* A category stays on one page; the long ones may continue, but never leave their heading behind */
+  section { break-inside: avoid; }
+  section.long { break-inside: auto; }
+  section + section { margin-top: 24px; }
+  .section-title, .intro { break-inside: avoid; break-after: avoid; }
+  .section-title { gap: 9px; margin-bottom: 6px; font-size: 14pt; }
+  .section-title .tile { width: 26px; height: 26px; border-radius: var(--pb-radius-sm); }
+  .section-title .icon { width: 15px; height: 15px; }
+  .intro { max-width: none; margin: 0 0 9px; font-size: 9.5pt; }
+  .editor-shot { max-width: 430px; margin-bottom: 10px; border-radius: var(--pb-radius-sm); break-inside: avoid; }
+
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .cards:has(> :nth-child(4):last-child):not(:has(.wide)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card { padding: 11px 12px; border: 1px solid #cfd7e0; border-radius: var(--pb-radius-sm); break-inside: avoid; }
+  .card.wide { grid-column: span 2; }
+  .card img { zoom: 0.68; margin-bottom: 11px; }
+  .tip { margin-top: 3px; font-size: 7.5pt; }
+  footer { margin-top: 16px; font-size: 8pt; }
+}
