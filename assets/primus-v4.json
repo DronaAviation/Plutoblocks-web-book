@@ -28,13 +28,7 @@
           "p14",
           "p15",
           "p16",
-          "p17",
-          "p18",
-          "p19",
-          "p20",
-          "p21",
-          "p22",
-          "p23"
+          "p17"
         ]
       }
     ],
@@ -61,13 +55,7 @@
       "p14",
       "p15",
       "p16",
-      "p17",
-      "p18",
-      "p19",
-      "p20",
-      "p21",
-      "p22",
-      "p23"
+      "p17"
     ]
   },
   "intro": {
@@ -76,7 +64,7 @@
   },
   "compatibility": {
     "title": "2. Compatibility",
-    "html": "<div class=\"card\"><p>Projects with Pluto using Pluto IDE (Version 1.0) are compatible with the infrastructures given below.</p><h3>Software</h3><ul><li>Pluto IDE</li></ul><h3>Drones</h3><ul><li>Pluto X nano drone</li><li>Pluto 1.2 nano drone</li></ul></div>"
+    "html": "<div class=\"card\"><p>Projects with Pluto using Pluto Blocks are compatible with the infrastructures given below.</p><h3>Software</h3><ul><li>Pluto Blocks</li></ul><h3>Drones</h3><ul><li>Pluto X nano drone</li><li>Pluto 1.2 nano drone</li></ul></div>"
   },
   "platform": {
     "title": "3. The Platform",
@@ -92,7 +80,7 @@
   },
   "p0": {
     "title": "Project 0",
-    "html": "<div class=\"card\"><h2>Challenge</h3><p>Build a project to turn the Red LED ON.</p><h2>Solution</h3><img src=\"assets/img/31.png\" alt=\"Project 0 Solution\" style=\"display:block;margin:20px auto;max-width:100%;\"><h2>Running the project:</h3><div style=\"border-left: 3px solid var(--accent); padding-left: 15px; margin: 15px 0; background: rgba(255, 182, 39, 0.05); padding-top: 10px; padding-bottom: 10px; border-radius: 0 8px 8px 0;\"><p>⇀ Build and flash the project (Refer Building and Flashing section for steps)</p><p>⇀ Connect the Pluto Controller App with the drone and turn the Developer Mode ON to execute the project</p><p>⇀ The Red LED will turn ON</p><p>⇀ The LED will turn OFF when the Developer Mode will be turned OFF</p></div><div class=\"theory-box\"><b>REMEMBER:</b><div style=\"border-left: 2px solid #fff; padding-left: 10px; margin-top: 10px;\"><p>⇀ All the projects have to be built and flashed in the same manner</p><p>⇀ The projects will run in the Developer Mode only</p></div></div><p>After understanding Project 0, let us try more block programming with the help of the next projects. We recommend you to first try building the projects on your own by reading the challenge and later refer to the solution to review your project.</p></div>"
+    "html": "<div class=\"card\"><h2>Challenge</h3><p>Build a project to turn the Red LED ON.</p><h2>Solution</h3><img src=\"assets/img/31.png\" alt=\"Project 0 Solution\" style=\"display:block;margin:20px auto;max-width:100%;\"><h2>Running the project:</h3><div style=\"border-left: 3px solid var(--accent); padding-left: 15px; margin: 15px 0; background: rgba(255, 182, 39, 0.05); padding-top: 10px; padding-bottom: 10px; border-radius: 0 8px 8px 0;\"><p>⇀ Build and flash the project from Pluto Blocks</p><p>⇀ Connect the Pluto Controller App with the drone and turn the Developer Mode ON to execute the project</p><p>⇀ The Red LED will turn ON</p><p>⇀ The LED will turn OFF when the Developer Mode will be turned OFF</p></div><div class=\"theory-box\"><b>REMEMBER:</b><div style=\"border-left: 2px solid #fff; padding-left: 10px; margin-top: 10px;\"><p>⇀ All the projects have to be built and flashed in the same manner</p><p>⇀ The projects will run in the Developer Mode only</p></div></div><p>After understanding Project 0, let us try more block programming with the help of the next projects. We recommend you to first try building the projects on your own by reading the challenge and later refer to the solution to review your project.</p></div>"
   },
   "p1": {
     "title": "Project 1",
@@ -100,11 +88,11 @@
   },
   "p2": {
     "title": "Project 2",
-    "html": "<div class=\"card\"><h2>Challenge</h3><p>Build a program such that if the <b>Pitch input</b> from the Pluto Controller App (<b>RC Pitch</b>) is greater than <b>1500</b>, the <b>Red LED</b> should turn <b>ON</b>. If the value is less than <b>1500</b>, the Red LED should turn <b>OFF</b>.</p><h2>Solution</h3><img src=\"assets/img/33.png\" alt=\"Project 2 Solution - RC Pitch LED Control\" style=\"display:block;margin:20px auto;max-width:100%;\"><div style=\"border-left:3px solid var(--accent);padding-left:15px;margin:18px 0;background:rgba(255,182,39,0.06);border-radius:0 8px 8px 0;\"><p><b>Pro Tip:</b></p><p>You do <b>not</b> need to fly or arm the drone to execute this project. This project works even when the drone is on the ground. Try moving the Pitch slider in the Pluto Controller App and observe the Red LED.</p></div></div>"
+    "html": "<div class=\"card\"><h2>Challenge</h3><p>Build a program such that if the <b>Pitch input</b> from the Pluto Controller App (<b>Pitch stick</b> block) is greater than <b>1500</b>, the <b>Red LED</b> should turn <b>ON</b>. If the value is less than <b>1500</b>, the Red LED should turn <b>OFF</b>.</p><h2>Solution</h3><img src=\"assets/img/33.png\" alt=\"Project 2 Solution - RC Pitch LED Control\" style=\"display:block;margin:20px auto;max-width:100%;\"><div style=\"border-left:3px solid var(--accent);padding-left:15px;margin:18px 0;background:rgba(255,182,39,0.06);border-radius:0 8px 8px 0;\"><p><b>Pro Tip:</b></p><p>You do <b>not</b> need to fly or arm the drone to execute this project. This project works even when the drone is on the ground. Try moving the Pitch slider in the Pluto Controller App and observe the Red LED.</p></div></div>"
   },
   "p3": {
     "title": "Project 3",
-    "html": "<div class=\"card\"><h2>Challenge</h3><p>Build a program such that if the <b>Pitch input</b> from the Pluto Controller App (<b>RC Pitch</b>) is greater than <b>1500</b>, the <b>Red LED</b> should turn <b>ON</b>. If the value is less than <b>1500</b>, the <b>Green LED</b> should turn <b>ON</b>.</p><h2>Solution</h3><img src=\"assets/img/34.png\" alt=\"Project 3 Solution - RC Pitch Dual LED Control\" style=\"display:block;margin:20px auto;max-width:100%;\"><div style=\"border-left:3px solid var(--accent); padding-left:15px; margin:18px 0; background:rgba(255,182,39,0.06); border-radius:0 8px 8px 0;\"><p><b>Pro Tip:</b></p><p>Remember to turn the <b>first LED OFF</b> before turning the other LED ON. If an LED is not turned OFF, it will remain ON along with the second LED. Try testing this behavior to understand LED state control better.</p></div></div>"
+    "html": "<div class=\"card\"><h2>Challenge</h3><p>Build a program such that if the <b>Pitch input</b> from the Pluto Controller App (<b>Pitch stick</b> block) is greater than <b>1500</b>, the <b>Red LED</b> should turn <b>ON</b>. If the value is less than <b>1500</b>, the <b>Green LED</b> should turn <b>ON</b>.</p><h2>Solution</h3><img src=\"assets/img/34.png\" alt=\"Project 3 Solution - RC Pitch Dual LED Control\" style=\"display:block;margin:20px auto;max-width:100%;\"><div style=\"border-left:3px solid var(--accent); padding-left:15px; margin:18px 0; background:rgba(255,182,39,0.06); border-radius:0 8px 8px 0;\"><p><b>Pro Tip:</b></p><p>Remember to turn the <b>first LED OFF</b> before turning the other LED ON. If an LED is not turned OFF, it will remain ON along with the second LED. Try testing this behavior to understand LED state control better.</p></div></div>"
   },
   "p4": {
     "title": "Project 4",
@@ -120,11 +108,11 @@
   },
   "p7": {
     "title": "Project 7",
-    "html": "<div class=\"card\"><h2>Challenge</h3><p>Build a program such that the <b>Green LED</b> and <b>Blue LED</b> turn ON and the drone <b>yaws to 150 degrees</b>. <br><b>Hint:</b> Use the <b>Desired Yaw</b> block.</p><h2>Solution</h3><img src=\"assets/img/38.png\" alt=\"Project 7 Solution\" style=\"display:block;margin:20px auto;max-width:100%;\"><h2>Pro Tip</h3><div style=\"border-left:3px solid var(--accent);padding:12px 16px;margin-top:16px;background:rgba(255,182,39,0.06);border-radius:0 8px 8px 0;\"><p>The execution of <b>Desired State</b> blocks (like Desired Yaw) can be tested <b>only while flying the drone</b>.</p><p>Make sure the drone is armed and airborne before checking the yaw behavior.</p></div></div>"
+    "html": "<div class=\"card\"><h2>Challenge</h3><p>Build a program such that the <b>Green LED</b> and <b>Blue LED</b> turn ON and the drone <b>yaws to 150 degrees</b>. <br><b>Hint:</b> Use the <b>Set desired yaw to</b> block.</p><h2>Solution</h3><img src=\"assets/img/38.png\" alt=\"Project 7 Solution\" style=\"display:block;margin:20px auto;max-width:100%;\"><h2>Pro Tip</h3><div style=\"border-left:3px solid var(--accent);padding:12px 16px;margin-top:16px;background:rgba(255,182,39,0.06);border-radius:0 8px 8px 0;\"><p>The execution of <b>Desired State</b> blocks (like Desired Yaw) can be tested <b>only while flying the drone</b>.</p><p>Make sure the drone is armed and airborne before checking the yaw behavior.</p></div></div>"
   },
   "p8": {
     "title": "Project 8",
-    "html": "<div class=\"card\"><h2>Challenge</h3><p>Build a program such that if the <b>current Roll angle</b> is between <b>-180° and 0°</b>, the <b>Red LED</b> turns ON, and if the Roll angle is between <b>0° and 180°</b>, the <b>Green LED</b> turns ON.</p><h2>Solution</h3><img src=\"assets/img/39.png\" alt=\"Project 8 Solution Method 1\" style=\"display:block;margin:20px auto;max-width:100%;\"><p style=\"text-align:center;color:#9ca3af;font-size:13px;\">OR</p><img src=\"assets/img/40.png\" alt=\"Project 8 Solution Method 2\" style=\"display:block;margin:20px auto;max-width:100%;\"><h2>Pro Tip</h3><div style=\"border-left:3px solid var(--accent);padding:12px 16px;margin-top:16px;background:rgba(255,182,39,0.06);border-radius:0 8px 8px 0;\"><p>A single <b>challenge can have multiple solutions</b>. Try to identify the <b>most optimum</b> solution while programming.</p><p>Different logic structures may produce the same output—explore and compare them.</p></div></div>"
+    "html": "<div class=\"card\"><h2>Challenge</h3><p>Build a program such that if the <b>current Roll angle</b> is between <b>-180° and 0°</b>, the <b>Red LED</b> turns ON, and if the Roll angle is between <b>0° and 180°</b>, the <b>Green LED</b> turns ON.</p><h2>Solution</h3><img src=\"assets/img/39.png\" alt=\"Project 8 Solution\" style=\"display:block;margin:20px auto;max-width:100%;\"><h2>Pro Tip</h3><div style=\"border-left:3px solid var(--accent);padding:12px 16px;margin-top:16px;background:rgba(255,182,39,0.06);border-radius:0 8px 8px 0;\"><p>A single <b>challenge can have multiple solutions</b>. Try to identify the <b>most optimum</b> solution while programming.</p><p>Different logic structures may produce the same output—explore and compare them.</p></div></div>"
   },
   "p9": {
     "title": "Project 1: Color Wheel",
@@ -144,11 +132,11 @@
   },
   "p13": {
     "title": "Project 5: Chuck to Arm",
-    "html": "<div class=\"card\"><h2>Challenge</h3><p>Build a program to <b>arm the drone automatically when it is tossed in the air</b>.</p><h2>The Idea</h3><p>Normally, a drone is armed while resting on the ground. In this project, you will arm Pluto by simply <b>throwing it into the air</b>, making the arming process more intuitive and fun.</p><h2>Approach</h3><p>When the drone is tossed upward, it enters a brief <b>free-fall</b> condition. During this moment, the accelerometer’s <b>Net Acceleration</b> value drops close to zero.</p><ul><li>Detect when Net Acceleration ≈ 0</li><li>Ensure the condition is not caused by a crash</li><li>Arm the drone instantly at that moment</li></ul><p><b>Important:</b> The drone must be armed from the app before executing this project.</p><h2>Solution</h3><img src=\"assets/img/49.png\" alt=\"Chuck to Arm Solution\" style=\"display:block;margin:20px auto;max-width:100%;\"><h2>Pro Tip</h3><div style=\"border-left:3px solid var(--accent);padding:12px 16px;margin:18px 0;background:rgba(255,182,39,0.06);border-radius:0 8px 8px 0;\"><p>⇀ Toss the drone gently—do not throw it aggressively</p><p>⇀ Always perform this project in an open, safe area</p><p>⇀ Understanding free-fall detection is useful for advanced flight logic</p></div></div>"
+    "html": "<div class=\"card\"><h2>Challenge</h3><p>Build a program to <b>arm the drone automatically when it is tossed in the air</b>.</p><h2>The Idea</h3><p>Normally, a drone is armed while resting on the ground. In this project, you will arm Pluto by simply <b>throwing it into the air</b>, making the arming process more intuitive and fun.</p><h2>Approach</h3><p>When the drone is tossed upward, it enters a brief <b>free-fall</b> condition. During this moment, the accelerometer’s <b>Net Acceleration</b> value drops close to zero.</p><ul><li>Detect when Net Acceleration ≈ 0</li><li>Ensure the condition is not caused by a crash</li><li>Arm the drone instantly at that moment</li></ul><p><b>Important:</b> Do not arm the drone from the app. The toss arms it.</p><h2>Solution</h3><img src=\"assets/img/49.png\" alt=\"Chuck to Arm Solution\" style=\"display:block;margin:20px auto;max-width:100%;\"><h2>Pro Tip</h3><div style=\"border-left:3px solid var(--accent);padding:12px 16px;margin:18px 0;background:rgba(255,182,39,0.06);border-radius:0 8px 8px 0;\"><p>⇀ Toss the drone gently—do not throw it aggressively</p><p>⇀ Always perform this project in an open, safe area</p><p>⇀ Understanding free-fall detection is useful for advanced flight logic</p></div></div>"
   },
   "p14": {
     "title": "Project 6: Open Sesame",
-    "html": "<div class=\"card\"><h2>Challenge</h3><p>Build a program such that the drone <b>takes off when air is blown on it</b>, using the onboard Barometer sensor.</p><h2>The Idea</h3><p>Instead of using the Take Off button in the Pluto Controller App, you will use the <b>Barometer sensor</b> present on the Primus V4 / Primus X board. Blowing air on the drone causes a sudden change in air pressure, which can be used as a trigger to take off.</p><h2>Approach</h3><p>The Barometer continuously measures air pressure. When air is blown over the sensor, a temporary pressure spike or dip is detected.</p><ul><li>Monitor the current pressure value</li><li>Detect a sudden change compared to the initial pressure</li><li>Trigger takeoff when the threshold is crossed</li></ul><p><b>Important:</b> Always arm the drone from the app before running this project.</p><h2>Solution</h3><img src=\"assets/img/50.png\" alt=\"Open Sesame Solution\" style=\"display:block;margin:20px auto;max-width:100%;\"><h2>Activity</h3><div style=\"border-left:3px solid var(--accent);padding:12px 16px;margin:18px 0;background:rgba(255,182,39,0.06);border-radius:0 8px 8px 0;\"><p>⇀ Place the drone near a door</p><p>⇀ Open or close the door quickly to generate airflow</p><p>⇀ Observe the drone take off due to the pressure change</p></div></div>"
+    "html": "<div class=\"card\"><h2>Challenge</h3><p>Build a program such that the drone <b>takes off when air is blown on it</b>, using the onboard Barometer sensor.</p><h2>The Idea</h3><p>Instead of using the Take Off button in the Pluto Controller App, you will use the <b>Barometer sensor</b> present on the Primus V4 / Primus X board. Blowing air on the drone causes a sudden change in air pressure, which can be used as a trigger to take off.</p><h2>Approach</h3><p>The Barometer continuously measures air pressure. When air is blown over the sensor, a temporary pressure spike or dip is detected.</p><ul><li>Monitor the current pressure value</li><li>Detect a sudden change compared to the previous pressure</li><li>Trigger takeoff when the threshold is crossed</li></ul><p><b>Important:</b> Always arm the drone from the app before running this project.</p><h2>Solution</h3><img src=\"assets/img/50.png\" alt=\"Open Sesame Solution\" style=\"display:block;margin:20px auto;max-width:100%;\"><h2>Activity</h3><div style=\"border-left:3px solid var(--accent);padding:12px 16px;margin:18px 0;background:rgba(255,182,39,0.06);border-radius:0 8px 8px 0;\"><p>⇀ Place the drone near a door</p><p>⇀ Open or close the door quickly to generate airflow</p><p>⇀ Observe the drone take off due to the pressure change</p></div></div>"
   },
   "p15": {
     "title": "Project 7: Gyroscopic Drone",
@@ -160,6 +148,6 @@
   },
   "p17": {
     "title": "Project 9: One Key Return",
-    "html": "<div class=\"card\"><h2>Challenge</h3><p>Build a program to <b>call the drone back to the pilot</b> using Developer Mode, without using GPS.</p><h2>The Idea</h3><p>This project demonstrates how a drone can return to its owner by <b>tracking the phone's heading</b> instead of relying on GPS technology. When the drone flies far away, Developer Mode can be used as a single command to bring it back.</p><h2>Approach</h3><p>The Pluto Controller App continuously sends the phone’s heading (Yaw). By comparing the drone’s heading with the phone’s heading, the drone can rotate and move toward the pilot.</p><ul><li>Use phone heading data sent from the app</li><li>Calculate the difference between drone heading and phone heading</li><li>Adjust yaw to face the pilot</li><li>Move forward to return</li></ul><h2>Solution</h3><img src=\"assets/img/55.png\" alt=\"One Key Return Solution\" style=\"display:block;margin:20px auto;max-width:100%;\"><h2>Important Notes</h3><div style=\"border-left:3px solid var(--accent);padding:12px 16px;margin:18px 0;background:rgba(255,182,39,0.06);border-radius:0 8px 8px 0;\"><ul><li>Connect the drone using <b>PlutoBlocks</b></li><li>Turn ON <b>Send Heading</b> in Developer Settings</li><li>Create Integers: <b>DroneHead</b>, <b>phoneYaw</b>, <b>Read</b></li><li>Create Boolean: <b>Flag</b></li></ul></div></div>"
+    "html": "<div class=\"card\"><h2>Challenge</h3><p>Build a program to <b>call the drone back to the pilot</b> using Developer Mode, without using GPS.</p><h2>The Idea</h3><p>This project demonstrates how a drone can return to its owner by <b>tracking the phone's heading</b> instead of relying on GPS technology. When the drone flies far away, Developer Mode can be used as a single command to bring it back.</p><h2>Approach</h3><p>The Pluto Controller App continuously sends the phone’s heading (Yaw). By comparing the drone’s heading with the phone’s heading, the drone can rotate and move back toward the pilot.</p><ul><li>Use phone heading data sent from the app</li><li>Turn the drone to the same heading as the phone</li><li>Check that the drone heading matches the phone heading</li><li>Move slowly backward to return</li></ul><h2>Solution</h3><img src=\"assets/img/55.png\" alt=\"One Key Return Solution\" style=\"display:block;margin:20px auto;max-width:100%;\"><h2>Important Notes</h3><div style=\"border-left:3px solid var(--accent);padding:12px 16px;margin:18px 0;background:rgba(255,182,39,0.06);border-radius:0 8px 8px 0;\"><ul><li>Connect the drone using <b>PlutoBlocks</b></li><li>Turn ON <b>Send Heading</b> in Developer Settings</li><li>Create Integers: <b>DroneHead</b>, <b>phoneYaw</b>, <b>read</b></li><li>Create Boolean: <b>flag</b></li></ul></div></div>"
   }
 }
