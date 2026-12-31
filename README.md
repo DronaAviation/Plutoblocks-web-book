@@ -39,6 +39,11 @@ Plutoblocks-web-book/
 ├── style.css               # Additional CSS styles
 ├── README.md               # This file
 │
+├── block-guide/            # Block guide for PlutoBlocks V4: what every block does
+│   ├── index.html
+│   ├── style.css
+│   └── gbassets/           # Block screenshots
+│
 └── assets/
     ├── img/                # Image assets for projects and documentation
     │   ├── 0.jpg

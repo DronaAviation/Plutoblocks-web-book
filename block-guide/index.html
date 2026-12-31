@@ -1,0 +1,2520 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlutoBlocks V4 | Official X2 Technical Manual</title>
+    <link href="./style.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            scroll-behavior: smooth;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #e2e8f0;
+        }
+
+        /* Navigation Highlighting */
+        .sidebar-item {
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+            color: #cbd5e1;
+        }
+
+        .sidebar-item:hover {
+            background-color: #1e293b;
+            color: #0ea5e9;
+        }
+
+        .sidebar-item.active {
+            background-color: #1e3a8a;
+            color: #0ea5e9;
+            border-left-color: #0ea5e9;
+            font-weight: 600;
+        }
+
+        /* Section Spacing and Scroll Offset */
+        section {
+            scroll-margin-top: 100px;
+        }
+
+        /* Block Visuals */
+        .pb-block {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 14px;
+            border-radius: 4px 12px 12px 4px;
+            color: white;
+            font-weight: 700;
+            font-size: 0.7rem;
+            position: relative;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 4px;
+        }
+
+        .pb-block::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 10px;
+            height: 10px;
+            background: inherit;
+            clip-path: circle(50% at 100% 50%);
+        }
+
+        /* Category Colors */
+        .block-led {
+            background-color: #A55B80;
+        }
+
+        .block-function {
+            background-color: #A55B5B;
+        }
+
+        .block-timer {
+            background-color: #A5935B;
+        }
+
+        .block-peripherals {
+            background-color: #5BA58C;
+        }
+
+        .block-command {
+            background-color: #A55B5B;
+        }
+
+        .block-motor {
+            background-color: #5B6DA5;
+        }
+
+        .block-remote {
+            background-color: #A5935B;
+        }
+
+        .block-sensor {
+            background-color: #5B8CA5;
+        }
+
+        .block-state {
+            background-color: #825BA5;
+        }
+
+        .block-core {
+            background-color: #825BA5;
+        }
+
+        .block-desired {
+            background-color: #A55B80;
+        }
+
+        .block-mode {
+            background-color: #5BA55B;
+        }
+
+        .block-status {
+            background-color: #A5805B;
+        }
+
+        .block-logic {
+            background-color: #5B80A5;
+        }
+
+        .block-math {
+            background-color: #5B67A5;
+        }
+
+        .block-var {
+            background-color: #A55B5B;
+        }
+
+        .block-oled {
+            background-color: #0ea5e9;
+        }
+
+        .block-ranging {
+            background-color: #00a896;
+        }
+
+        /* Cards for long blocks take two columns; shorter cards fill the gaps */
+        .grid {
+            grid-auto-flow: row dense;
+        }
+
+        .info-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 20px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            height: 100%;
+        }
+
+        .label {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #64748b;
+        }
+
+        .text-body {
+            font-size: 13px;
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+
+        .use-case-box {
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 12px;
+            margin-top: auto;
+            border: 1px solid #1e3a8a;
+        }
+
+        .range-badge {
+            background: #1e3a8a;
+            color: #0ea5e9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 11px;
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1e3a8a;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b82f6;
+        }
+
+        /* --- PRINT / PDF EXPORT STYLES --- */
+        @media print {
+
+            /* 1. HIDE UI ELEMENTS */
+            aside,
+            #menuBtn,
+            .export-pdf-fab {
+                display: none !important;
+            }
+
+            /* 2. RESET LAYOUT (Full Width) */
+            main {
+                margin-left: 0 !important;
+                padding: 0 !important;
+                width: 100% !important;
+            }
+
+            /* 3. FORCE WHITE BACKGROUND & DARK TEXT */
+            body,
+            main,
+            section,
+            .bg-slate-900,
+            .bg-gray-900,
+            .bg-blue-950 {
+                background-color: #ffffff !important;
+                background-image: none !important;
+                color: #000000 !important;
+            }
+
+            /* 4. FIX TEXT VISIBILITY (Override dark mode text colors) */
+            h1,
+            h2,
+            h3,
+            h4,
+            h5,
+            h6,
+            p,
+            span,
+            div,
+            .text-slate-100,
+            .text-slate-200,
+            .text-slate-300,
+            .text-slate-500,
+            .text-sky-400 {
+                color: #1f2937 !important;
+                /* Dark Gray for readability */
+                text-shadow: none !important;
+            }
+
+            /* 5. STYLE CARDS FOR PRINT (Add borders instead of dark bg) */
+            .info-card,
+            .use-case-box,
+            .bg-gradient-to-r {
+                background: #ffffff !important;
+                border: 1px solid #cbd5e1 !important;
+                /* Light gray border */
+                box-shadow: none !important;
+                page-break-inside: avoid;
+                /* Prevent cutting cards in half */
+                color: #000000 !important;
+            }
+
+            /* 6. KEEP BLOCK COLORS */
+            /* We ensure the blocks themselves keep their colors but text inside is white */
+            .pb-block {
+                color: white !important;
+                -webkit-print-color-adjust: exact;
+                /* Force printing background colors */
+                print-color-adjust: exact;
+            }
+        }
+
+        /* Float PDF Button Styling */
+        /* Enhanced Float PDF Button Styling */
+        .export-pdf-fab {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: linear-gradient(135deg, #0ea5e9, #2563eb);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            /* Pill shape */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 25px -5px rgba(14, 165, 233, 0.5);
+            z-index: 1000;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+
+        .export-pdf-fab:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 20px 30px -10px rgba(14, 165, 233, 0.6);
+        }
+
+        .export-pdf-fab:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* Icon Styling */
+        .export-pdf-fab i {
+            font-size: 1.2rem;
+        }
+
+        /* Text Styling */
+        .export-pdf-fab .text-container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            line-height: 1.1;
+        }
+
+        .export-pdf-fab .small-text {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            opacity: 0.9;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+        }
+
+        .export-pdf-fab .main-text {
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        /* Ensure SVG icon is white and sized correctly */
+        /* Ensure the PDF PNG icon is sized correctly */
+        .export-pdf-fab img {
+            width: 24px;
+            height: 24px;
+            margin-right: 10px;
+            /* Space between image and text */
+            object-fit: contain;
+        }
+
+        /* Loading Spinner (Optional for later) */
+        .fa-spinner {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body class="text-slate-800">
+
+    <div class="flex">
+        <!-- Sidebar -->
+        <aside id="sidebar"
+            class="fixed top-0 left-0 h-screen w-72 bg-slate-900 border-r border-slate-700 z-50 overflow-y-auto transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+            <div class="p-8">
+                <div class="flex items-center gap-3 mb-10">
+                    <img src="gbassets/1.png" alt="PlutoBlocks Logo" class="h-10 w-auto">
+                    <div class="leading-tight">
+                        <h1 class="text-lg font-extrabold tracking-tight text-slate-100">Pluto<span
+                                class="text-sky-400"> Blocks</span></h1>
+                        <p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Master Guide V4</p>
+                    </div>
+                </div>
+
+                <nav class="space-y-1">
+                    <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-4 px-4">Categories</p>
+                    <a href="#Core" class="sidebar-item block px-4 py-2 rounded-lg text-sm">1. Core Blocks</a>
+                    <a href="#LED" class="sidebar-item block px-4 py-2 rounded-lg text-sm">2. LED</a>
+                    <a href="#Function" class="sidebar-item block px-4 py-2 rounded-lg text-sm">3. Create Function</a>
+                    <a href="#Timer" class="sidebar-item block px-4 py-2 rounded-lg text-sm">4. Timer</a>
+                    <a href="#Peripheral" class="sidebar-item block px-4 py-2 rounded-lg text-sm">5. Peripheral</a>
+                    <a href="#Command" class="sidebar-item block px-4 py-2 rounded-lg text-sm">6. Command</a>
+                    <a href="#Motor" class="sidebar-item block px-4 py-2 rounded-lg text-sm">7. Motor</a>
+                    <a href="#Remote" class="sidebar-item block px-4 py-2 rounded-lg text-sm">8. Remote Control</a>
+                    <a href="#Sensor" class="sidebar-item block px-4 py-2 rounded-lg text-sm">9. Sensor</a>
+                    <a href="#State" class="sidebar-item block px-4 py-2 rounded-lg text-sm">10. Current State</a>
+                    <a href="#Desired" class="sidebar-item block px-4 py-2 rounded-lg text-sm">11. Desired State</a>
+                    <a href="#Mode" class="sidebar-item block px-4 py-2 rounded-lg text-sm">12. Flight Mode</a>
+                    <a href="#Status" class="sidebar-item block px-4 py-2 rounded-lg text-sm">13. Flight Status</a>
+                    <a href="#Console" class="sidebar-item block px-4 py-2 rounded-lg text-sm">14. Console</a>
+                    <a href="#Logic" class="sidebar-item block px-4 py-2 rounded-lg text-sm">15. Logic</a>
+                    <a href="#Loops" class="sidebar-item block px-4 py-2 rounded-lg text-sm">16. Loops</a>
+                    <a href="#Math" class="sidebar-item block px-4 py-2 rounded-lg text-sm">17. Math</a>
+                    <a href="#Variables" class="sidebar-item block px-4 py-2 rounded-lg text-sm">18. Variables</a>
+                    <a href="#Oled" class="sidebar-item block px-4 py-2 rounded-lg text-sm">19. OLED Display</a>
+                    <a href="#Ranging" class="sidebar-item block px-4 py-2 rounded-lg text-sm">20. Ranging Sensors</a>
+                    <a href="#NeoPixel" class="sidebar-item block px-4 py-2 rounded-lg text-sm">21. NeoPixel</a>
+                </nav>
+
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 lg:ml-72 min-h-screen">
+            <header
+                class="lg:hidden bg-slate-900 border-b border-slate-700 p-4 sticky top-0 z-40 flex justify-between items-center">
+                <div class="font-bold text-slate-100">PlutoBlocks V4</div>
+                <button id="menuBtn" aria-label="Menu" class="p-2 text-slate-400"><span class="text-xl" aria-hidden="true">&#9776;</span></button>
+            </header>
+
+            <div class="max-w-6xl mx-auto px-6 lg:px-12 py-16 space-y-32">
+
+
+                <!-- 1. Core Blocks -->
+                <section id="Core">
+                    <h2 class="text-3xl font-black text-sky-400 mb-10">1. Core Blocks</h2>
+
+                    <div
+                        class="bg-gradient-to-r from-blue-950 to-slate-900 border border-blue-800 rounded-xl p-6 mb-12">
+
+                        <p class="text-slate-200 leading-relaxed mb-4">
+                            <span class="font-bold text-slate-100">The foundation of every PlutoBlocks program</span>.
+                            Core Blocks define the structure of your program.
+                        </p>
+
+                        <p class="text-slate-200 leading-relaxed">
+                            PlutoBlocks project runs alongside the drone’s existing firmware and is available when
+                            Developer
+                            Mode is enabled.
+                            It allows you to add custom logic for automation, control behavior, and sensor-based
+                            actions.
+                            Each project begins by selecting a receiver mode, followed by blocks that handle
+                            initialization,
+                            continuous execution, and safe shutdown.
+                        </p>
+                    </div>
+
+
+
+                    <img src="gbassets/editor_overview.png" alt="The PlutoBlocks V4 editor: block categories on the left, and a program on the canvas" class="w-full h-auto rounded-xl border border-slate-700 mb-12">
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/32.png" alt="Receiver mode Wi-Fi or phone app block" class="w-auto h-auto max-w-full" style="width: 295px;">
+                            </div>
+
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Chooses how the drone gets its flying commands: Wi-Fi or phone app, radio controller, or ELRS receiver.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Setup</span>
+                                <p class="text-body">Choose "Wi-Fi or phone app" for smartphone control, "radio controller" for Flysky/standard remote controllers, or "ELRS receiver" for an ELRS radio link.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/33.png" alt="On start … block" class="w-auto h-auto max-w-full" style="width: 141px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Initializes parameters and runs code once when the drone is powered
+                                    on.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Usage</span>
+                                <p class="text-body">Set initial variable values, calibrate sensors, or establish
+                                    baseline parameters before flight.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/34.png" alt="Loop every 100 ms … block" class="w-auto h-auto max-w-full" style="width: 180px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">The primary execution loop that runs continuously with a defined
+                                    interval.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Usage</span>
+                                <p class="text-body">Place your main flight logic here. Default interval is 100ms for
+                                    stable performance.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/35.png" alt="On stop … block" class="w-auto h-auto max-w-full" style="width: 141px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Executes cleanup and safety routines when the program is
+                                    terminated.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Usage</span>
+                                <p class="text-body">Ensure motors are disarmed, LEDs are reset, or data logs are closed
+                                    safely.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. LED Control -->
+                <section id="LED">
+                    <h2 class="text-3xl font-black text-sky-400 mb-10">2. LED Control</h2>
+
+                    <div
+                        class="bg-gradient-to-r from-blue-950 to-slate-900 border border-blue-800 rounded-xl p-6 mb-12">
+                        <p class="text-slate-200 leading-relaxed mb-4">
+                            <span class="font-bold text-slate-100">PlutoBlocks for Primus X/V4, Primus X2 & Primus
+                                V5</span> include three programmable status LEDs that provide real-time visual feedback
+                            about your drone's state and operations.
+                        </p>
+                        <p class="text-slate-200 leading-relaxed mb-4">
+                            This category contains powerful blocks to control all three LEDs independently, allowing you
+                            to set each one to <span class="font-semibold text-sky-400">ON</span>, <span
+                                class="font-semibold text-sky-400">OFF</span>, or <span
+                                class="font-semibold text-sky-400">TOGGLE</span> states based on your custom logic.
+                        </p>
+                        <div class="grid grid-cols-3 gap-4 mt-6 pt-4 border-t border-blue-800">
+                            <div class="flex items-center gap-2">
+                                <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                <span class="text-sm font-medium text-slate-300">Red LED</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                                <span class="text-sm font-medium text-slate-300">Green LED</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-3 h-3 rounded-full bg-blue-500"></div>
+                                <span class="text-sm font-medium text-slate-300">Blue LED</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/36.png" alt="Red LED on block" class="w-auto h-auto max-w-full" style="width: 156px;">
+                            </div>
+
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Sets the state (on, off or toggle) of the Red LED.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Real-time emergency warning system that activates on sensor fault,
+                                    low battery threshold, or collision detection for immediate visual feedback.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/37.png" alt="Green LED on block" class="w-auto h-auto max-w-full" style="width: 169px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Sets the state of the Green LED.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Flight-ready status indicator that signals drone armed state,
+                                    autonomous mission initialization, or successful system calibration completion.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/38.png" alt="Blue LED on block" class="w-auto h-auto max-w-full" style="width: 159px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Sets the state of the Blue LED.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Network connectivity or telemetry link status display, sensor
+                                    calibration phase indicator, or authentication state confirmation for secure
+                                    operations.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. Create Function -->
+                <section id="Function">
+                    <h2 class="text-3xl font-black text-sky-400 mb-10">3. Create Function</h2>
+
+                    <div
+                        class="bg-gradient-to-r from-blue-950 to-slate-900 border border-blue-800 rounded-xl p-6 mb-12">
+                        <p class="text-slate-200 leading-relaxed mb-4">
+                            <span class="font-bold text-slate-100">Create reusable code blocks</span> by grouping
+                            multiple PlutoBlocks into custom functions that can be called repeatedly throughout your
+                            program.
+                        </p>
+                        <p class="text-slate-200 leading-relaxed">
+                            Functions help organize complex logic, reduce code duplication, and make your drone programs
+                            easier to maintain and debug. Define once, use everywhere.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/create_function_1.png" alt="Function myFunction1 … block" class="w-auto h-auto max-w-full" style="width: 197px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Groups several blocks into a single named action.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Modular safety validation routine that encapsulates battery health
+                                    checks, RC signal verification, and sensor calibration into reusable custom logic.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/create_function_2.png" alt="Call myFunction1 block" class="w-auto h-auto max-w-full" style="width: 155px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Executes the logic stored within a defined function.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Execute recurring drone operations like safety pre-flight checks,
+                                    state monitoring routines, or complex maneuvers repeatedly throughout autonomous
+                                    missions.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/create_function_3.png" alt="C++ code // Write C++ code here; block" class="w-auto h-auto max-w-full" style="width: 284px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Embed raw C++ code for advanced low-level tasks.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Advanced drone algorithms, integration of existing flight
+                                    libraries, real-time signal processing, or high-performance computational tasks
+                                    beyond standard blocks.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. Timer -->
+                <section id="Timer">
+                    <h2 class="text-3xl font-black text-sky-400 mb-10">4. Timer</h2>
+
+                    <div
+                        class="bg-gradient-to-r from-blue-950 to-slate-900 border border-blue-800 rounded-xl p-6 mb-12">
+                        <p class="text-slate-200 leading-relaxed mb-4">
+                            <span class="font-bold text-slate-100">Control timing and delays</span> in your drone
+                            programs using millisecond-precision timers for sequence management.
+                        </p>
+                        <p class="text-slate-200 leading-relaxed">
+                            Set countdowns for specific actions, trigger events after delays, or create timed sequences.
+                            Perfect for landing delays, hover periods, or sensor data collection intervals.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="info-card md:col-span-2">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/timer_1.png" alt="Set timer Timer1 to 1000 ms, repeating true block" class="w-auto h-auto max-w-full" style="width: 432px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Sets up a countdown clock in milliseconds (1000 ms = 1 second) and
+                                    chooses if it should start counting down again automatically when it finishes.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Keep the drone hovering in one spot for exactly 3 seconds, turn a
+                                    warning light on for 1 second, or perform a safety check every 5 seconds.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/timer_2.png" alt="Restart timer Timer1 block" class="w-auto h-auto max-w-full" style="width: 202px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Restarts your countdown clock back from the beginning, just like
+                                    pressing the reset button on a stopwatch.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Restarting a safety countdown when a remote command is received, or
+                                    starting a fresh hover period after completing a flight movement.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/timer_3.png" alt="Timer Timer1 has run out block" class="w-auto h-auto max-w-full" style="width: 239px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Checks if your countdown clock has finished. It says "Yes" (true)
+                                    if the time is up, and "No" (false) if it is still counting.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Automatically landing the drone after a 5-second countdown
+                                    finishes, changing direction when a phase timer runs out, or flashing a light every
+                                    time a cycle is complete.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. Peripheral -->
+                <section id="Peripheral">
+                    <h2 class="text-3xl font-black text-sky-400 mb-10">5. Peripheral Control</h2>
+
+                    <div
+                        class="bg-gradient-to-r from-blue-950 to-slate-900 border border-blue-800 rounded-xl p-6 mb-12">
+                        <p class="text-slate-200 leading-relaxed mb-4">
+                            <span class="font-bold text-slate-100">Interface with external hardware</span> including
+                            analog sensors, digital outputs, and servo motors connected to your drone controller.
+                        </p>
+                        <p class="text-slate-200 leading-relaxed">
+                            Read analog voltages from sensors, control GPIO pins, or drive servos for payload
+                            manipulation. Expand your drone's capabilities with custom hardware integrations.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/peripheral_1.png" alt="Read analog pin 1 block" class="w-auto h-auto max-w-full" style="width: 183px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Reads analog voltages (0-3.3V) as raw digital numbers.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Distance sensor integration for obstacle avoidance, light intensity
+                                    monitoring, environmental condition measurement, or custom sensor payload data
+                                    acquisition.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/peripheral_2.png" alt="Set pin 1 to low block" class="w-auto h-auto max-w-full" style="width: 204px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Sets a digital pin to HIGH (1) or LOW (0).</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">External relay control for high-power devices, warning beacon
+                                    activation, landing gear deployment, or payload mechanism triggering.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/peripheral_5.png" alt="Set servo pin 1 to 1000 µs block" class="w-auto h-auto max-w-full" style="width: 274px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Controls the angle of standard PWM servos.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Payload delivery systems, mechanical gripper control, camera gimbal
+                                    positioning, autonomous object manipulation, or precise mechanical actuation tasks.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/peripheral_3.png" alt="Read pin 1 block" class="w-auto h-auto max-w-full" style="width: 142px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Reads the binary state (High/Low) of an input pin.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Limit switches for mechanical arms, user input buttons, or simple
+                                    on/off sensor integration.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/peripheral_4.png" alt="Set PWM pin 1 to 0 % duty cycle block" class="w-auto h-auto max-w-full" style="width: 317px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Generates a Pulse Width Modulation signal on a pin.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Variable LED brightness control, DC motor speed regulation, or
+                                    generating analog-like signals.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. Command -->
+                <section id="Command">
+                    <h2 class="text-3xl font-black text-sky-400 mb-10">6. Flight Command</h2>
+
+                    <div
+                        class="bg-gradient-to-r from-blue-950 to-slate-900 border border-blue-800 rounded-xl p-6 mb-12">
+                        <p class="text-slate-200 leading-relaxed mb-4">
+                            <span class="font-bold text-slate-100">Execute drone flight operations</span> including
+                            takeoff, landing, arming, and special movements to control your drone's behavior.
+                        </p>
+                        <p class="text-slate-200 leading-relaxed">
+                            Send high-level commands to the flight controller for autonomous or triggered drone
+                            movements. These blocks form the foundation of your flight automation scripts.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/command_1.png" alt="Take off to 150 cm block" class="w-auto h-auto max-w-full" style="width: 178px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Launches drone to automated height.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Scheduled launch sequences with controlled delay intervals,
+                                    autonomous mission initiation, or trigger-based flight launches.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/command_2.png" alt="Land at speed 105 block" class="w-auto h-auto max-w-full" style="width: 174px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Triggers a stable descent.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Emergency landing procedures on low battery, auto-landing at
+                                    mission completion, or failsafe descent on signal loss.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/command_3.png" alt="Arm block" class="w-auto h-auto max-w-full" style="width: 89px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Enables motor power.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/command_4.png" alt="Flip backwards block" class="w-auto h-auto max-w-full" style="width: 142px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">360-degree backflip trick.</p>
+                            </div>
+                        </div>
+                        <div class="info-card border-l-4 border-l-red-500">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/command_5.png" alt="Disarm block" class="w-auto h-auto max-w-full" style="width: 218px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Instant motor kill-switch.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Where to use</span>
+                                <p class="text-body italic">Stop motors immediately if "Has crashed" is true.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. Motor -->
+                <section id="Motor">
+                    <h2 class="text-3xl font-black text-sky-400 mb-10">7. Motor Drive</h2>
+
+                    <div
+                        class="bg-gradient-to-r from-blue-950 to-slate-900 border border-blue-800 rounded-xl p-6 mb-12">
+                        <p class="text-slate-200 leading-relaxed mb-4">
+                            <span class="font-bold text-slate-100">Control individual motors</span> on your drone for
+                            precise thrust and direction management across all motor ports.
+                        </p>
+                        <p class="text-slate-200 leading-relaxed">
+                            Set motor speeds for bi-directional ground movement or propeller thrust values for flight.
+                            Useful for testing, balancing, and advanced manual flight stabilization.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/motor_1.png" alt="Set motor M1 to 1000 turning clockwise block" class="w-auto h-auto max-w-full" style="width: 354px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Reversible motor (1000-2000 PWM).</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Autonomous ground rover locomotion with precise bi-directional
+                                    movement control or mechanical landing gear actuation during flight sequences.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/motor_2.png" alt="Set motor M2 to 1000 turning clockwise block" class="w-auto h-auto max-w-full" style="width: 357px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Reversible motor (1000-2000 PWM).</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Automated cargo bay door sequencing, retractable payload
+                                    mechanisms, or remote-controlled mechanical actuator management.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/motor_3.png" alt="Set motor M5 to 1000 block" class="w-auto h-auto max-w-full" style="width: 210px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Propeller thrust (1000-2000 PWM).</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Spinning one propeller at low speed to check it, or comparing thrust between motors.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/motor_4.png" alt="Set motor M6 to 1000 block" class="w-auto h-auto max-w-full" style="width: 210px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Propeller thrust (1000-2000 PWM).</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Ramping a motor up gradually, or testing how it responds to different speeds.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/motor_5.png" alt="Set motor M7 to 1000 block" class="w-auto h-auto max-w-full" style="width: 210px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Propeller thrust (1000-2000 PWM).</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Individual propeller performance testing, thrust balancing
+                                    verification, or asymmetric flight pattern generation.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/motor_6.png" alt="Set motor M8 to 1000 block" class="w-auto h-auto max-w-full" style="width: 210px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Propeller thrust (1000-2000 PWM).</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Motor response curve tuning, connectivity verification, or
+                                    differential thrust maneuvers for advanced flight control.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 8. Remote Control -->
+                <section id="Remote">
+                    <h2 class="text-3xl font-black text-sky-400 mb-10">8. Remote Control</h2>
+
+                    <div
+                        class="bg-gradient-to-r from-blue-950 to-slate-900 border border-blue-800 rounded-xl p-6 mb-12">
+                        <p class="text-slate-200 leading-relaxed mb-4">
+                            <span class="font-bold text-slate-100">Read and override remote control inputs</span> from
+                            your transmitter or create programmatic flight control overrides.
+                        </p>
+                        <p class="text-slate-200 leading-relaxed">
+                            Monitor stick positions, trigger actions based on user input, or implement autopilot
+                            features by overriding RC channels with software-controlled values.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/remote_1.png" alt="Roll stick block" class="w-auto h-auto max-w-full" style="width: 104px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Reads current Roll stick input (1000-2000).</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Detect banking commands for custom gestures.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/remote_2.png" alt="Pitch stick block" class="w-auto h-auto max-w-full" style="width: 113px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Reads current Pitch stick input (1000-2000).</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Monitor forward/backward commands.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/remote_4.png" alt="Throttle stick block" class="w-auto h-auto max-w-full" style="width: 129px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Reads current Throttle stick input (1000-2000).</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Trigger altitude-based events.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/remote_3.png" alt="Yaw stick block" class="w-auto h-auto max-w-full" style="width: 108px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Reads current Yaw stick input (1000-2000).</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Detect rotation commands.</p>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/remote_6.png" alt="Set roll stick to 1000 block" class="w-auto h-auto max-w-full" style="width: 203px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Overrides Roll channel with custom value.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Automated banking maneuvers.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/remote_5.png" alt="Set pitch stick to 1000 block" class="w-auto h-auto max-w-full" style="width: 215px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Overrides Pitch channel with custom value.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Autonomous forward flight control.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/remote_8.png" alt="Set throttle stick to 1000 block" class="w-auto h-auto max-w-full" style="width: 230px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Overrides Throttle channel with custom value.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Auto-hover or altitude hold logic.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/remote_7.png" alt="Set yaw stick to 1000 block" class="w-auto h-auto max-w-full" style="width: 210px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Overrides Yaw channel with custom value.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Automated rotation or heading lock.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 9. Sensor -->
+                <section id="Sensor">
+                    <h2 class="text-3xl font-black text-sky-400 mb-10">9. Sensor Data</h2>
+
+                    <div
+                        class="bg-gradient-to-r from-blue-950 to-slate-900 border border-blue-800 rounded-xl p-6 mb-12">
+                        <p class="text-slate-200 leading-relaxed mb-4">
+                            <span class="font-bold text-slate-100">Access raw sensor data</span> from your drone's IMU,
+                            accelerometer, gyroscope, and battery management system for custom logic.
+                        </p>
+                        <p class="text-slate-200 leading-relaxed">
+                            Read acceleration forces, rotational rates, magnetic field strength, and battery readings to make intelligent decisions about flight safety, duration, and performance
+                            optimization.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/sensor_1.png" alt="Acceleration x (cm/s²) block" class="w-auto h-auto max-w-full" style="width: 218px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Acceleration along the x, y or z axis in cm/s², or the overall strength.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Impact-triggered safety responses, gesture-based flight control
+                                    through throw-to-launch detection, or flight intensity monitoring for maneuver
+                                    analysis.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/sensor_2.png" alt="Turning speed x (0.1°/s) block" class="w-auto h-auto max-w-full" style="width: 227px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Turning speed around the selected axis, in tenths of a degree per second (900 = 90 degrees per second).</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Spin rate-triggered actions, rotation speed monitoring for
+                                    acrobatic maneuvers, or angular velocity-based flight behavior modification.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/sensor_3.png" alt="Magnetic field x (µT) block" class="w-auto h-auto max-w-full" style="width: 204px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Magnetic field strength along the selected axis, in microtesla (µT). For a direction in degrees, use the Current yaw block.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Detecting a nearby magnet, comparing the field on each axis, or checking for magnetic interference before flight.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/sensor_4.png" alt="Barometer pressure (100 × millibar) block" class="w-auto h-auto max-w-full" style="width: 315px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Returns current atmospheric pressure (in 100* millibar) or
+                                    temperature (in 100* &deg;C) based on the selection.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Launch-on-blow detection (triggering takeoff by detecting sudden
+                                    pressure changes when blowing on the drone), altitude estimation, or temperature
+                                    logging.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/sensor_5.png" alt="Battery voltage (mV) block" class="w-auto h-auto max-w-full" style="width: 209px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">A battery reading: voltage (mV), current (mA), charge used (mAh), charge left (mAh) or estimated capacity.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Low-voltage warnings with LEDs, tracking how much charge a flight uses, or landing before the battery runs out.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 10. Current State -->
+                <section id="State">
+                    <h2 class="text-3xl font-black text-sky-400 mb-10">10. Current State</h2>
+
+                    <div
+                        class="bg-gradient-to-r from-blue-950 to-slate-900 border border-blue-800 rounded-xl p-6 mb-12">
+                        <p class="text-slate-200 leading-relaxed mb-4">
+                            <span class="font-bold text-slate-100">Monitor your drone's real-time state</span> including
+                            attitude angles, altitude, and position data from the flight controller.
+                        </p>
+                        <p class="text-slate-200 leading-relaxed">
+                            Access roll, pitch, yaw, and altitude readings to implement stabilization logic, altitude
+                            ceilings, or feedback-based autonomous flight routines.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/current_1.png" alt="Current roll (°) block" class="w-auto h-auto max-w-full" style="width: 136px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Real-time roll angle in degrees.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Precision attitude maintenance for level flight, acrobatic maneuver
+                                    verification, or feedback-based stability control algorithms.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/current_2.png" alt="Current pitch (°) block" class="w-auto h-auto max-w-full" style="width: 148px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Real-time pitch angle in degrees.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Maintain forward flight angle or detect stall conditions.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/current_3.png" alt="Current yaw (°) block" class="w-auto h-auto max-w-full" style="width: 142px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Real-time yaw angle in degrees.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Heading lock implementation or rotation tracking.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/current_4.png" alt="Current height (cm) block" class="w-auto h-auto max-w-full" style="width: 167px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Altitude relative to takeoff (cm).</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Altitude ceiling enforcement, terrain-aware autonomous flight, or
+                                    altitude-triggered mission phase transitions.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/current_5.png" alt="Phone heading (°) block" class="w-auto h-auto max-w-full" style="width: 158px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Returns the smartphone's heading angle (0 to 360 degrees) from the
+                                    Pluto Controller app.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Phone-guided heading lock (aligning the drone's yaw orientation
+                                    with the phone's heading), phone-controlled yaw steering, or interactive remote
+                                    flight modes.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 11. Desired State -->
+                <section id="Desired">
+                    <h2 class="text-3xl font-black text-sky-400 mb-10">11. Desired State</h2>
+
+                    <div
+                        class="bg-gradient-to-r from-blue-950 to-slate-900 border border-blue-800 rounded-xl p-6 mb-12">
+                        <p class="text-slate-200 leading-relaxed mb-4">
+                            <span class="font-bold text-slate-100">Set target flight angles</span> for your drone to
+                            reach specific orientations while the flight controller maintains stabilization.
+                        </p>
+                        <p class="text-slate-200 leading-relaxed">
+                            Command desired pitch, roll, and yaw angles to create smooth automated flight patterns,
+                            circular movements, or precision positioning routines.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/desired_1.png" alt="Set desired roll to 0° block" class="w-auto h-auto max-w-full" style="width: 218px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Sets target roll angle.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Coordinated banking maneuvers.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/desired_2.png" alt="Set desired pitch to 0° block" class="w-auto h-auto max-w-full" style="width: 230px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Sets target pitch angle.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Controlled forward/backward flight speed.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/desired_3.png" alt="Set desired yaw to 0° block" class="w-auto h-auto max-w-full" style="width: 224px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Sets target yaw rate/angle.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Smooth panning for video shots.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/desired_4.png" alt="Set desired height to 0 cm block" class="w-auto h-auto max-w-full" style="width: 249px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Sets the height above the ground, in centimetres, that the drone climbs or sinks to and holds.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Hovering at 1 m (100 cm), or stepping between heights in a flight pattern.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 12. Flight Mode -->
+                <section id="Mode">
+                    <h2 class="text-3xl font-black text-sky-400 mb-10">12. Flight Mode</h2>
+
+                    <div
+                        class="bg-gradient-to-r from-blue-950 to-slate-900 border border-blue-800 rounded-xl p-6 mb-12">
+                        <p class="text-slate-200 leading-relaxed mb-4">
+                            <span class="font-bold text-slate-100">Query active flight modes</span> to determine if your
+                            drone is operating in headfree mode or other specialized flight configurations.
+                        </p>
+                        <p class="text-slate-200 leading-relaxed">
+                            Use flight mode information to trigger mode-specific behaviors or provide feedback through
+                            LEDs and other indicators.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/flight_1.png" alt="Headfree mode is on block" class="w-auto h-auto max-w-full" style="width: 185px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Checks if drone is in direction-relative mode.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Mode-specific LED indicators, flight mode confirmation display, or
+                                    mode-dependent behavior switching for dynamic flight control.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/flight_2.png" alt="Throttle mode is on block" class="w-auto h-auto max-w-full" style="width: 176px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Checks if throttle mode is on, where the sticks mainly control height and power.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Visual feedback for throttle mode or mode transition alerts.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 13. Flight Status -->
+                <section id="Status">
+                    <h2 class="text-3xl font-black text-sky-400 mb-10">13. Flight Status</h2>
+
+                    <div
+                        class="bg-gradient-to-r from-blue-950 to-slate-900 border border-blue-800 rounded-xl p-6 mb-12">
+                        <p class="text-slate-200 leading-relaxed mb-4">
+                            <span class="font-bold text-slate-100">Monitor critical drone status</span> including armed
+                            state, crash detection, and flight safety conditions.
+                        </p>
+                        <p class="text-slate-200 leading-relaxed">
+                            Implement emergency handling, safety checks, and status-dependent behaviors. Build robust
+                            programs that respond to real-time operational state changes.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="info-card border-l-4 border-l-green-400">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/flight_status_1.png" alt="Is armed block" class="w-auto h-auto max-w-full" style="width: 114px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Returns True if motors are unlocked.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Motor command safety gates, flight-ready status confirmation, or
+                                    armed state dependent automation routines.</p>
+                            </div>
+                        </div>
+                        <div class="info-card border-l-4 border-l-green-400">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/flight_status_2.png" alt="Is OK to arm block" class="w-auto h-auto max-w-full" style="width: 135px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Checks whether the drone is ready to be armed (e.g. sensor
+                                    calibration complete, stable telemetry connection).</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Pre-flight checks, automatic arming sequences, or startup
+                                    diagnostic indicators.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/flight_status_3.png" alt="Signal is lost block" class="w-auto h-auto max-w-full" style="width: 136px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Checks if the connection between the drone and the
+                                    controller/smartphone is lost.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Emergency fail-safe routines, automatic landing during signal loss,
+                                    or telemetry connection warning alerts.</p>
+                            </div>
+                        </div>
+                        <div class="info-card border-l-4 border-l-red-500">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/flight_status_4.png" alt="Has crashed block" class="w-auto h-auto max-w-full" style="width: 136px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Checks whether the drone has experienced a crash or a heavy impact.
+                                </p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Immediate motor cutoff on collision to prevent motor burnout,
+                                    impact logging, or crash recovery notifications.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/flight_status_5.png" alt="Battery is low in flight block" class="w-auto h-auto max-w-full" style="width: 190px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Checks whether the battery voltage falls below the safe threshold
+                                    while flying.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Trigger automatic emergency landing or flash the Red LED to alert
+                                    the pilot of low battery during flight.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/flight_status_6.png" alt="Battery is low block" class="w-auto h-auto max-w-full" style="width: 144px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Checks if the drone battery is low under no load (before takeoff).
+                                </p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Block takeoff if battery is low, and trigger battery
+                                    charging/maintenance alerts.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- 14. Console -->
+                <section id="Console">
+                    <h2 class="text-3xl font-black text-sky-400 mb-10">14. Console</h2>
+
+                    <div
+                        class="bg-gradient-to-r from-blue-950 to-slate-900 border border-blue-800 rounded-xl p-6 mb-12">
+                        <p class="text-slate-200 leading-relaxed mb-4">
+                            <span class="font-bold text-slate-100">Debug and monitor your programs</span> by sending
+                            messages and sensor values to the Pluto Monitor application in real-time.
+                        </p>
+                        <p class="text-slate-200 leading-relaxed">
+                            Track program flow, display live sensor data, and verify that your automation logic is
+                            executing correctly during flight tests.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/console_1.png" alt="Print text block" class="w-auto h-auto max-w-full" style="width: 138px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Sends text to the Pluto Monitor app.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Real-time mission debugging, autonomous logic verification, or
+                                    flight event logging for post-mission analysis.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/console_2.png" alt="Print text and … block" class="w-auto h-auto max-w-full" style="width: 206px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Shows a label with a live sensor number.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Live sensor telemetry monitoring, variable state tracking during
+                                    flight, or sensor data logging for performance optimization.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 15. Logic -->
+                <section id="Logic">
+                    <h2 class="text-3xl font-black text-sky-400 mb-10">15. Logic</h2>
+
+                    <div
+                        class="bg-gradient-to-r from-blue-950 to-slate-900 border border-blue-800 rounded-xl p-6 mb-12">
+                        <p class="text-slate-200 leading-relaxed mb-4">
+                            <span class="font-bold text-slate-100">Create conditional decision-making</span> in your
+                            programs using if-then statements and logical operators.
+                        </p>
+                        <p class="text-slate-200 leading-relaxed">
+                            Build intelligent automation by combining multiple conditions with AND, OR, and NOT
+                            operators to control complex flight behaviors.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/logic_1.png" alt="if … do … block" class="w-auto h-auto max-w-full" style="width: 141px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Decision making block based on conditions.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Conditional flight path planning, sensor-based autonomous decision
+                                    making, or altitude-dependent thrust adjustments.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/logic_3.png" alt="… and … block" class="w-auto h-auto max-w-full" style="width: 182px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Combines two conditions.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Complex multi-factor decision logic, failsafe condition
+                                    combinations, or cooperative sensor-based automation triggers.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/logic_2.png" alt="… = … block" class="w-auto h-auto max-w-full" style="width: 179px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Compares two values.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Sensor value thresholding, state comparison, or event-triggering
+                                    based on value equality.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/logic_4.png" alt="not … block" class="w-auto h-auto max-w-full" style="width: 114px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Inverts a condition.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">State inversion, condition negation, or toggling between two
+                                    states.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/logic_5.png" alt="true block" class="w-auto h-auto max-w-full" style="width: 118px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Represents a true or false value.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Flagging events, tracking states, or representing binary
+                                    conditions.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/logic_6.png" alt="null block" class="w-auto h-auto max-w-full" style="width: 72px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Represents an empty or null value.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Initializing variables, representing empty values, or checking for
+                                    the absence of a value.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/logic_7.png" alt="test … if true … if false … block" class="w-auto h-auto max-w-full" style="width: 142px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">A compact if-then-else block.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Conditional value assignment, state-based value selection, or
+                                    compact conditional logic.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 16. Loops -->
+                <section id="Loops">
+                    <h2 class="text-3xl font-black text-sky-400 mb-10">16. Loops</h2>
+
+                    <div
+                        class="bg-gradient-to-r from-blue-950 to-slate-900 border border-blue-800 rounded-xl p-6 mb-12">
+                        <p class="text-slate-200 leading-relaxed mb-4">
+                            <span class="font-bold text-slate-100">Repeat code blocks</span> using for loops and while
+                            loops to execute sequences multiple times without duplication.
+                        </p>
+                        <p class="text-slate-200 leading-relaxed">
+                            Build repetitive flight patterns, pattern-based LED indicators, or condition-dependent
+                            flight sequences that run until specific criteria are met.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/loops_3.png" alt="count with i from 1 to 10 by 1 do … block" class="w-auto h-auto max-w-full" style="width: 376px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Repeats an action for a specific count.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Repetitive status indication patterns, sequential motor testing
+                                    routines, or counted autonomous flight sequences.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/loops_2.png" alt="repeat while … do … block" class="w-auto h-auto max-w-full" style="width: 192px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Repeats code as long as a condition is met.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Persistent condition monitoring, altitude-dependent motor control,
+                                    or sensor-driven continuous operation loops.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/loops_1.png" alt="repeat 10 times do … block" class="w-auto h-auto max-w-full" style="width: 187px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Repeats an action for a specific number of times.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Repetitive status indication patterns, sequential motor testing
+                                    routines, or counted autonomous flight sequences.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/loops_4.png" alt="break out of loop block" class="w-auto h-auto max-w-full" style="width: 187px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Exits or skips an iteration of a loop.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Emergency loop termination, skipping an iteration based on a
+                                    condition, or creating complex loop control flow.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 17. Math -->
+                <section id="Math">
+                    <h2 class="text-3xl font-black text-sky-400 mb-10">17. Math</h2>
+
+                    <div
+                        class="bg-gradient-to-r from-blue-950 to-slate-900 border border-blue-800 rounded-xl p-6 mb-12">
+                        <p class="text-slate-200 leading-relaxed mb-4">
+                            <span class="font-bold text-slate-100">Perform mathematical operations</span> including
+                            clamping, rounding, random values, and other calculations.
+                        </p>
+                        <p class="text-slate-200 leading-relaxed">
+                            Process sensor data, constrain control values to safe ranges, generate random patterns, or
+                            compute complex flight algorithms.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/math_1.png" alt="123 block" class="w-auto h-auto max-w-full" style="width: 84px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Holds a number you type in.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Setting heights, speeds and limits for other blocks to use.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/math_2.png" alt="1 + 1 block" class="w-auto h-auto max-w-full" style="width: 178px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Performs basic arithmetic operations.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Sensor data processing, control value calculation, or any other
+                                    mathematical calculation.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/math_3.png" alt="square root 9 block" class="w-auto h-auto max-w-full" style="width: 196px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Performs a single mathematical operation.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Sensor data processing, control value calculation, or any other
+                                    mathematical calculation.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/math_4.png" alt="sin 45 block" class="w-auto h-auto max-w-full" style="width: 149px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Performs trigonometric operations.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Sensor data processing, control value calculation, or any other
+                                    mathematical calculation.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/math_6.png" alt="0 is even block" class="w-auto h-auto max-w-full" style="width: 182px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Checks if a number is even, odd, prime, whole, positive,
+                                    negative, or divisible by a certain number.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Sensor data processing, control value calculation, or any other
+                                    mathematical calculation.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/math_7.png" alt="round 3.1 block" class="w-auto h-auto max-w-full" style="width: 169px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Rounds a number to the nearest integer.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Sensor data processing, control value calculation, or any other
+                                    mathematical calculation.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/math_5.png" alt="π block" class="w-auto h-auto max-w-full" style="width: 85px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Gives a fixed number such as π.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Sensor data processing, control value calculation, or any other
+                                    mathematical calculation.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/math_9.png" alt="constrain 50 low 1 high 100 block" class="w-auto h-auto max-w-full" style="width: 327px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Keeps a number inside a range.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Motor control safety bounds enforcement, sensor value
+                                    normalization, or command output range validation.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/math_10.png" alt="random integer from 1 to 100 block" class="w-auto h-auto max-w-full" style="width: 298px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Picks a whole number randomly.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Randomized flight patterns for coverage missions, stochastic
+                                    behavior simulation, or non-deterministic autonomous routines.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/math_11.png" alt="random fraction block" class="w-auto h-auto max-w-full" style="width: 146px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Picks a random number between 0 and 1.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Randomized flight patterns for coverage missions, stochastic
+                                    behavior simulation, or non-deterministic autonomous routines.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/math_12.png" alt="atan2 of X: 1 Y: 1 block" class="w-auto h-auto max-w-full" style="width: 226px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Returns the angle in degrees from the x-axis to a point (y, x).
+                                </p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Sensor data processing, control value calculation, or any other
+                                    mathematical calculation.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/math_8.png" alt="remainder of 64 ÷ 10 block" class="w-auto h-auto max-w-full" style="width: 246px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Returns the remainder of a division.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Sensor data processing, control value calculation, or any other
+                                    mathematical calculation.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 18. Variables -->
+                <section id="Variables">
+                    <h2 class="text-3xl font-black text-sky-400 mb-10">18. Variables</h2>
+
+                    <div
+                        class="bg-gradient-to-r from-blue-950 to-slate-900 border border-blue-800 rounded-xl p-6 mb-12">
+                        <p class="text-slate-200 leading-relaxed mb-4">
+                            <span class="font-bold text-slate-100">Store and manage data</span> using variables to track
+                            values throughout your program's execution.
+                        </p>
+                        <p class="text-slate-200 leading-relaxed">
+                            Create counters, store sensor readings, track state information, and build dynamic flight
+                            logic that adapts based on stored data values.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/variables_1.png" alt="Create whole number… button" class="w-auto h-auto max-w-full" style="width: 145px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Declares and initializes an integer variable (whole numbers) in
+                                    memory.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Counting loop iterations, counting execution attempts, tracking
+                                    program states, or keeping track of flip counts.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/variables_2.png" alt="Create decimal… button" class="w-auto h-auto max-w-full" style="width: 109px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Declares and initializes a float variable (decimal numbers) to
+                                    store fractional values.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Storing sensor readings with decimals, tracking exact roll/pitch
+                                    angles, PID gain parameters, or distance calculations.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/variables_3.png" alt="Create true or false… button" class="w-auto h-auto max-w-full" style="width: 131px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Declares and initializes a boolean variable (true or false) to
+                                    represent binary state flags.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Creating a toggle switch for LEDs, marking a mission task as
+                                    complete, safety guards, or conditional arming gates.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/variables_set_int.png" alt="Set count to … block" class="w-auto h-auto max-w-full" style="width: 191px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Stores a whole number in the variable.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Counting flips or button presses.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/variables_get_int.png" alt="count block" class="w-auto h-auto max-w-full" style="width: 112px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Gives the whole number stored in the variable.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Printing a counter, or stopping a loop when it reaches a limit.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/variables_set_float.png" alt="Set height to … block" class="w-auto h-auto max-w-full" style="width: 198px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Stores a decimal number in the variable.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Saving a sensor reading to compare with a later one.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/variables_get_float.png" alt="height block" class="w-auto h-auto max-w-full" style="width: 119px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Gives the decimal number stored in the variable.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Using a saved reading in a calculation or a Print block.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/variables_set_bool.png" alt="Set isReady to … block" class="w-auto h-auto max-w-full" style="width: 205px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Stores a true or false value in the variable.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Marking that a step has finished, such as takeoff.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/variables_get_bool.png" alt="isReady block" class="w-auto h-auto max-w-full" style="width: 138px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Gives the true or false value stored in the variable.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Running blocks only when a flag is true.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 19. OLED Display -->
+                <section id="Oled">
+                    <h2 class="text-3xl font-black text-sky-400 mb-10">19. OLED Display</h2>
+
+                    <div
+                        class="bg-gradient-to-r from-blue-950 to-slate-900 border border-blue-800 rounded-xl p-6 mb-12">
+                        <p class="text-slate-200 leading-relaxed mb-4">
+                            <span class="font-bold text-slate-100">Draw text, numbers, lines, and shapes</span> on the drone's physical OLED screen extension in real-time.
+                        </p>
+                        <p class="text-slate-200 leading-relaxed">
+                            Create visual battery meters, robotic emotional expressions, live telemetry radar HUDs, or interactive 2-player game screens directly from the visual block interface.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="info-card md:col-span-2">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/oled_1.png" alt="Set up the OLED: on start show my drawing on stop show Pluto&#x27;s flight info block" class="w-auto h-auto max-w-full" style="width: 578px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Boots up the physical monochromatic OLED display screen.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Place in your "On start" block to trigger screen boot sequence before flight.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/oled_2.png" alt="Clear the OLED drawing block" class="w-auto h-auto max-w-full" style="width: 192px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Clears all pixels from the display buffer, turning the screen black.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Place at the very beginning of your "Loop every" block to wipe the screen clean before drawing the next frame.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/oled_3.png" alt="Show the drawing on the OLED block" class="w-auto h-auto max-w-full" style="width: 234px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Pushes all buffered text, values, and shape drawings onto the physical screen.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Place at the absolute end of your "Loop every" block after all rendering blocks are defined.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/oled_4.png" alt="Draw text Hello at x 0 y 0 block" class="w-auto h-auto max-w-full" style="width: 314px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Draws a text string at specified (X, Y) coordinates (0,0 is top-left).</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Displaying section titles like "ALTITUDE", "BATTERY STATUS", mode names, or "GO!!!".</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/oled_5.png" alt="Draw number 123 at x 0 y 0 block" class="w-auto h-auto max-w-full" style="width: 327px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Renders a numerical value or active variable at specified (X, Y) coordinates.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Displaying live drone height sensor readings, battery cell voltage percentages, or scoreboard numbers.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/oled_18.png" alt="Draw a dot at x 0 y 0 block" class="w-auto h-auto max-w-full" style="width: 246px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Turns a single pixel on or off at the specified (X, Y) coordinate.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Plotting complex customized path graphs or fine-grain visual indicators.</p>
+                            </div>
+                        </div>
+                        <div class="info-card md:col-span-2">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/oled_7.png" alt="Draw a line from x 0 y 0 to x 127 y 63 block" class="w-auto h-auto max-w-full" style="width: 422px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Draws a straight line from coordinate (X0, Y0) to (X1, Y1).</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Creating a center court dividing line for Pong arcade, or rendering scale axes for Z-altitude radar.</p>
+                            </div>
+                        </div>
+                        <div class="info-card md:col-span-2">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/oled_8.png" alt="Draw a filled box at x 0 y 0, 20 wide and 20 tall block" class="w-auto h-auto max-w-full" style="width: 490px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Draws a solid filled rectangle of width W and height H starting at (X, Y).</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Drawing visual progress bars, player paddles, or filled warning notification window shapes.</p>
+                            </div>
+                        </div>
+                        <div class="info-card md:col-span-2">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/oled_9.png" alt="Draw a box outline at x 0 y 0, 20 wide and 20 tall block" class="w-auto h-auto max-w-full" style="width: 501px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Draws a hollow wireframe rectangle of width W and height H starting at (X, Y).</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Creating border frames for tables, grouping different data elements, or rendering outline boxes for game UI.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/oled_10.png" alt="Draw a circle at x 64 y 32 with radius 10 block" class="w-auto h-auto max-w-full" style="width: 396px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Draws a hollow circle with center coordinates (cx, cy) and radius r.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Rendering telemetry radar screens, target scopes, or circular dials for drone orientation.</p>
+                            </div>
+                        </div>
+                        <div class="info-card md:col-span-2">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/oled_11.png" alt="Erase a box at x 0 y 0, 20 wide and 20 tall block" class="w-auto h-auto max-w-full" style="width: 458px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Erases all pixels in a rectangular area of width W and height H starting at (X, Y) by turning them off.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Selectively clearing dynamic number display regions before rendering new readings without flashing the entire screen.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/oled_13.png" alt="Draw round eyes looking x 0 y 0 block" class="w-auto h-auto max-w-full" style="width: 270px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Draws robotic round eyes on the display with customizable pupil offsets (pupilX, pupilY).</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Building an interactive robot face for the drone that rolls or pitches its pupils to indicate movement direction.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/oled_14.png" alt="Draw dead eyes block" class="w-auto h-auto max-w-full" style="width: 147px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Draws crossed dead eyes on the display, indicating a critical event.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Triggering a skull/dead-eyes screen mode when the drone crashes, hits low battery, or is disarmed.</p>
+                            </div>
+                        </div>
+                        <div class="info-card md:col-span-2">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/oled_15.png" alt="Draw the sticks: throttle 1500 yaw 1500 roll 1500 pitch 1500 block" class="w-auto h-auto max-w-full" style="width: 558px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Renders a visual mapping of the RC joystick controls (throttle, yaw, roll, pitch values) as coordinate crosshairs.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Displaying live pilot stick positions on the screen for telemetry monitoring and pilot flight analysis.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/oled_16.png" alt="Draw the pitch line at 0° block" class="w-auto h-auto max-w-full" style="width: 238px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Draws a horizon-style tilt/pitch indicator line corresponding to the drone's current pitch angle in degrees.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Building an artificial horizon HUD dashboard to visually see the drone's real-time pitch attitude.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/oled_17.png" alt="Draw the roll line at 0° block" class="w-auto h-auto max-w-full" style="width: 226px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Draws a horizon-style tilt/roll indicator line corresponding to the drone's current roll angle in degrees.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Building an artificial horizon HUD dashboard to visually see the drone's real-time roll attitude.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/oled_6.png" alt="OLED shows Pluto&#x27;s flight info block" class="w-auto h-auto max-w-full" style="width: 286px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Switches the OLED between Pluto's flight info and your own drawing.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Showing flight info on the ground and your own drawing in the air.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/oled_12.png" alt="Draw robot eyes looking x 0 y 0 block" class="w-auto h-auto max-w-full" style="width: 268px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Draws a pair of robot eyes. Move the pupils from -5 to 5 to make them look around.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">A robot face that looks left and right as the drone rolls.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 20. Ranging Sensors -->
+                <section id="Ranging">
+                    <h2 class="text-3xl font-black text-sky-400 mb-10">20. Ranging Sensors</h2>
+
+                    <div
+                        class="bg-gradient-to-r from-blue-950 to-slate-900 border border-blue-800 rounded-xl p-6 mb-12">
+                        <p class="text-slate-200 leading-relaxed mb-4">
+                            <span class="font-bold text-slate-100">Measure distances and avoid collisions</span> using onboard laser-based rangefinder sensors.
+                        </p>
+                        <p class="text-slate-200 leading-relaxed mb-4">
+                            Initialize ranging sensors in four directions, configure automated obstacle avoidance, trigger proximity alerts, or acquire exact millimeter range metrics.
+                        </p>
+                        <div class="mt-4 p-4 rounded-lg flex items-start gap-3" style="background-color: rgba(217, 119, 6, 0.15); border: 1px solid rgba(217, 119, 6, 0.4); color: #fef3c7;">
+                            <span aria-hidden="true" style="color: #fbbf24;">&#9888;</span>
+                            <div>
+                                <span class="font-bold" style="color: #fef3c7; font-size: 14px;">Compatibility Note:</span>
+                                <p class="mt-1" style="color: #fcd34d; font-size: 13px; line-height: 1.5;">The ranging sensor blocks and obstacle avoidance features are exclusive to the <strong>PrimusX2</strong> boards.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/ranging_7.png" alt="Set up the laser sensors block" class="w-auto h-auto max-w-full" style="width: 282px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Initializes all range sensors (Left, Right, Front, Back) at once.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Booting up the entire collision-guard array in "On start" before takeoff.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/ranging_1.png" alt="Set up laser left to trigger at 20 cm block" class="w-auto h-auto max-w-full" style="width: 334px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Initializes a specific directional sensor (Left, Right, Front, Back) with a distance threshold.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Setting up a single directional safety fence (e.g. forward laser sensor) at a specific detection threshold.</p>
+                            </div>
+                        </div>
+                        <div class="info-card md:col-span-2">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/ranging_2.png" alt="Set up obstacle avoidance at 30 cm with lasers left none none none block" class="w-auto h-auto max-w-full" style="width: 604px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Configures the automatic object avoidance algorithm with an avoidance distance.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Setting up a default 30 cm avoidance bubble before executing flight paths.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/ranging_3.png" alt="Turn obstacle avoidance on block" class="w-auto h-auto max-w-full" style="width: 214px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Enables the automatic obstacle avoidance system overrides.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Turn on obstacle avoidance so the drone automatically backs away when close to walls or furniture.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/ranging_4.png" alt="Turn obstacle avoidance off block" class="w-auto h-auto max-w-full" style="width: 216px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Disables the automatic obstacle avoidance overrides.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Temporarily disable automatic corrections to execute tight-fit indoor landing or precise positioning.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/ranging_5.png" alt="Laser left sees an obstacle block" class="w-auto h-auto max-w-full" style="width: 258px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Checks if a specific directional range sensor is triggered (object closer than threshold).</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Triggering warning beep sounds, flashing the red LED, or printing "WARNING" on the OLED display.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/ranging_6.png" alt="Distance from laser left (cm) block" class="w-auto h-auto max-w-full" style="width: 258px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Retrieves the actual measured distance in centimeters (cm) from a specific sensor.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Building a dynamic distance display on the OLED, or writing proportional navigation code to track a target.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 21. NeoPixel -->
+                <section id="NeoPixel">
+                    <h2 class="text-3xl font-black text-sky-400 mb-10">21. NeoPixel</h2>
+
+                    <div
+                        class="bg-gradient-to-r from-blue-950 to-slate-900 border border-blue-800 rounded-xl p-6 mb-12">
+                        <p class="text-slate-200 leading-relaxed mb-4">
+                            <span class="font-bold text-slate-100">Light up your drone</span> with a NeoPixel (WS2812B) LED strip or ring.
+                        </p>
+                        <p class="text-slate-200 leading-relaxed mb-4">
+                            Set colours one LED at a time, show rainbows and bar graphs, or play ready-made animations. All blocks except the colour blocks need the Set up NeoPixel block in your program.
+                        </p>
+                        <div class="mt-4 p-4 rounded-lg flex items-start gap-3" style="background-color: rgba(217, 119, 6, 0.15); border: 1px solid rgba(217, 119, 6, 0.4); color: #fef3c7;">
+                            <span aria-hidden="true" style="color: #fbbf24;">&#9888;</span>
+                            <div>
+                                <span class="font-bold" style="color: #fef3c7; font-size: 14px;">Compatibility Note:</span>
+                                <p class="mt-1" style="color: #fcd34d; font-size: 13px; line-height: 1.5;">The NeoPixel blocks are exclusive to the <strong>PrimusX2</strong> boards.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="info-card md:col-span-2">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/neopixel_1.png" alt="Set up NeoPixel on pin 1 with 8 LEDs, on start show my colours block" class="w-auto h-auto max-w-full" style="width: 497px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Gets a NeoPixel strip or ring of up to 64 LEDs ready on a pin. Put it in On start. When your program stops, the strip goes back to Pluto's flight status.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Adding a light ring or strip to your drone.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/neopixel_2.png" alt="NeoPixel show colour red block" class="w-auto h-auto max-w-full" style="width: 238px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Lights every LED in one colour straight away.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Turning the whole strip red as a warning.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/neopixel_3.png" alt="NeoPixel set LED 0 to blue block" class="w-auto h-auto max-w-full" style="width: 284px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Picks the colour of one LED. The first LED is 0. It appears when NeoPixel show runs.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Drawing your own pattern one LED at a time.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/neopixel_4.png" alt="NeoPixel set LEDs 0 to 3 to green block" class="w-auto h-auto max-w-full" style="width: 365px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Picks one colour for a run of LEDs, both ends included. It appears when NeoPixel show runs.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Lighting the left half green and the right half red.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/neopixel_5.png" alt="NeoPixel show block" class="w-auto h-auto max-w-full" style="width: 139px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Sends the colours you have set to the LEDs.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Place it after your set LED, set LEDs or clear blocks.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/neopixel_6.png" alt="NeoPixel clear block" class="w-auto h-auto max-w-full" style="width: 137px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Turns every LED off. It takes effect when NeoPixel show runs.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Wiping the strip before drawing a new pattern.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/neopixel_7.png" alt="NeoPixel set brightness 50 % block" class="w-auto h-auto max-w-full" style="width: 266px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Sets how bright the LEDs are, from 0 (off) to 100 (full). It affects the colours you set after it.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Using 20 for a gentle light indoors.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/neopixel_8.png" alt="NeoPixel show rainbow from hue 1 to 360 block" class="w-auto h-auto max-w-full" style="width: 370px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Spreads rainbow colours along the LEDs straight away. Hue runs around the colour wheel from 0 to 360.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">A rainbow light show during a hover.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/neopixel_9.png" alt="NeoPixel show bar graph of 0 up to 255 block" class="w-auto h-auto max-w-full" style="width: 354px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Lights a bar of LEDs as long as a value, from green to red, straight away.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">A height meter that grows as the drone climbs.</p>
+                            </div>
+                        </div>
+                        <div class="info-card md:col-span-2">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/neopixel_10.png" alt="NeoPixel play chase in blue one step every 100 ms forwards block" class="w-auto h-auto max-w-full" style="width: 550px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Starts an animation, such as chase, meteor or fire, that keeps running by itself. Put it in On start or behind an if, so it does not restart on every loop.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Running lights for a night flight.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/neopixel_11.png" alt="NeoPixel stop animation block" class="w-auto h-auto max-w-full" style="width: 195px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Stops the animation and turns the LEDs off.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Ending the light show when the drone lands.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/neopixel_12.png" alt="NeoPixel shows my colours block" class="w-auto h-auto max-w-full" style="width: 245px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Switches the NeoPixel between your own colours and Pluto's flight status.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Showing arming and low battery status, then your own pattern.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/neopixel_13.png" alt="NeoPixel number of LEDs block" class="w-auto h-auto max-w-full" style="width: 197px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Gives the number of LEDs chosen in the set up block.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Looping over every LED, whatever the size of the strip.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/neopixel_14.png" alt="NeoPixel is animating block" class="w-auto h-auto max-w-full" style="width: 189px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">True while an animation is playing.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Starting the next animation when the last one is done.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/neopixel_15.png" alt="red block" class="w-auto h-auto max-w-full" style="width: 99px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">A ready-made colour for the NeoPixel blocks. Black turns an LED off.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Choosing a colour quickly, or storing one in a variable.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/neopixel_16.png" alt="red 255 green 255 blue 255 block" class="w-auto h-auto max-w-full" style="width: 326px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Mixes a colour from red, green and blue light, each from 0 to 255.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Mixing orange with 255, 100, 0.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="pb-block" style="background-color: transparent; padding: 0; box-shadow: none;">
+                                <img src="gbassets/neopixel_17.png" alt="hue 0 saturation 100 brightness 100 block" class="w-auto h-auto max-w-full" style="width: 376px;">
+                            </div>
+                            <div><span class="label">Function</span>
+                                <p class="text-body">Picks a colour from the colour wheel. Hue is 0 to 360 (0 red, 120 green, 240 blue); saturation and brightness are 0 to 100.</p>
+                            </div>
+                            <div class="use-case-box"><span class="label">Project Ideas</span>
+                                <p class="text-body">Fading smoothly through colours by changing the hue.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <footer class="bg-slate-900 border-t border-slate-700 py-12 px-6 lg:px-12 text-center">
+                <p class="text-xs text-slate-500">&copy; 2026 Drona Aviation.</p>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        // --- UI INTERACTION ---
+        const menuBtn = document.getElementById('menuBtn');
+        const sidebar = document.getElementById('sidebar');
+        let isManualScrolling = false;
+        let scrollTimeout;
+
+        menuBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('-translate-x-full');
+        });
+
+        document.querySelectorAll('.sidebar-item').forEach(link => {
+            link.addEventListener('click', (e) => {
+                isManualScrolling = true;
+                clearTimeout(scrollTimeout);
+                document.querySelectorAll('.sidebar-item').forEach(li => li.classList.remove('active'));
+                link.classList.add('active');
+                if (window.innerWidth < 1024) sidebar.classList.add('-translate-x-full');
+                scrollTimeout = setTimeout(() => { isManualScrolling = false; }, 1000);
+            });
+        });
+
+        // Precise Observer
+        const observerOptions = {
+            root: null,
+            rootMargin: '-10% 0px -85% 0px',
+            threshold: 0
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            if (isManualScrolling) return;
+            const visible = entries.filter(e => e.isIntersecting);
+            if (visible.length > 0) {
+                const closest = visible.reduce((prev, curr) => {
+                    return (Math.abs(curr.boundingClientRect.top) < Math.abs(prev.boundingClientRect.top) ? curr : prev);
+                });
+                const id = closest.target.getAttribute('id');
+                document.querySelectorAll('.sidebar-item').forEach(link => {
+                    link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+                });
+            }
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => observer.observe(section));
+
+        // --- PDF: the browser's print window has "Save as PDF" ---
+        function exportToPDF() {
+            window.print();
+        }
+    </script>
+
+    <!-- Floating PDF Export Button -->
+    <button onclick="exportToPDF()" class="export-pdf-fab" id="pdfBtn" title="Save as PDF">
+        <img src="gbassets/pdf.png" alt="PDF Icon">
+        <div class="text-container">
+            <span class="small-text">Save as</span>
+            <span class="main-text">PDF</span>
+        </div>
+    </button>
+</body>
+
+</html>
