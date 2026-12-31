@@ -4,18 +4,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="./assets/tailwind_out.css" rel="stylesheet">
   <title>Pluto Blocks – Project Book</title>
 
   <style>
     :root {
-      --bg-dark: #0d1117;
-      --bg-side: #161b22;
-      --bg-card: #1c2128;
-      --border: #30363d;
-      --text-main: #e6edf3;
-      --text-muted: #8b949e;
-      --accent: #ffb627;
-      --code-bg: #0b1220;
+      /* Updated to match the target Midnight Blue theme */
+      --bg-dark: #0b1120;
+      /* Match: body background */
+      --bg-side: #151b2e;
+      /* Match: modal scrollbar track */
+      --bg-card: #1a2035;
+      /* Match: main scrollbar track */
+      --border: #2d3748;
+      /* Match: main scrollbar thumb */
+
+      /* Text adjusted to be slightly 'cooler' to fit the blue theme */
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+
+      --accent: #3b82f6;
+      /* Match: sync-chip color */
+      --code-bg: #0f1623;
+      /* Slightly lighter than bg-dark */
       --sidebar-width: 280px;
     }
 
@@ -85,6 +96,41 @@
       line-height: 1.55;
     }
 
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #1a2035;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #2d3748;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #4a5568;
+    }
+
+    /* Custom Scrollbar for Modal Content */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #151b2e;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #374151;
+      border-radius: 10px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #4b5563;
+    }
+
     /* ===== LAYOUT ===== */
     .container {
       display: flex;
@@ -123,6 +169,22 @@
       padding: 24px;
       display: flex;
       flex-direction: column;
+    }
+
+    /* --- NEW: Back Button Style --- */
+    .nav-back {
+      display: inline-flex;
+      align-items: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-bottom: 20px;
+      /* Space between back button and logo */
+      transition: color 0.2s;
+    }
+
+    .nav-back:hover {
+      color: var(--accent);
     }
 
     .sidebar-brand h1 {
@@ -171,7 +233,7 @@
 
     .nav-item.active {
       background: var(--accent);
-      color: #000;
+      color: #0b1120;
       font-weight: bold;
     }
 
@@ -271,8 +333,8 @@
 
   <div class="container">
 
-    <!-- ===== SIDEBAR ===== -->
     <aside class="sidebar">
+
       <div class="sidebar-brand">
         <h1>Pluto Project Book</h1>
         <p>Using PlutoBlocks</p>
@@ -295,18 +357,17 @@
 
       <div class="sidebar-footer">
         <div class="board-selector">
-          <label><h3>Select Flightcontroller</h3></label>
+          <label>
+            <h3>Select Flightcontroller</h3>
+          </label>
           <select id="board-select">
             <option value="primus-x2">Primus X2 / V5</option>
             <option value="primus-v4">Primus X / V4</option>
-            
-            
           </select>
         </div>
       </div>
     </aside>
 
-    <!-- ===== MAIN ===== -->
     <main class="main">
       <div class="content" id="main-content"></div>
     </main>
@@ -432,12 +493,12 @@
       });
     }
     window.addEventListener('DOMContentLoaded', () => {
-  const modal = document.getElementById('img-modal');
+      const modal = document.getElementById('img-modal');
 
-  modal.onclick = () => {
-    modal.style.display = 'none';
-  };
-});
+      modal.onclick = () => {
+        modal.style.display = 'none';
+      };
+    });
 
 
     document.addEventListener('keydown', e => {
