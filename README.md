@@ -42,6 +42,7 @@ Plutoblocks-web-book/
 ├── block-guide/            # Block guide for PlutoBlocks V4: what every block does
 │   ├── index.html
 │   ├── style.css
+│   ├── fonts/
 │   └── gbassets/           # Block screenshots
 │
 └── assets/
