@@ -2,519 +2,222 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link href="./assets/tailwind_out.css" rel="stylesheet">
-  <title>Pluto Blocks – Project Book</title>
-
-  <style>
-    :root {
-      /* Updated to match the target Midnight Blue theme */
-      --bg-dark: #0b1120;
-      /* Match: body background */
-      --bg-side: #151b2e;
-      /* Match: modal scrollbar track */
-      --bg-card: #1a2035;
-      /* Match: main scrollbar track */
-      --border: #2d3748;
-      /* Match: main scrollbar thumb */
-
-      /* Text adjusted to be slightly 'cooler' to fit the blue theme */
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-
-      --accent: #3b82f6;
-      /* Match: sync-chip color */
-      --code-bg: #0f1623;
-      /* Slightly lighter than bg-dark */
-      --sidebar-width: 280px;
-    }
-
-    /* ===== RESET ===== */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background: var(--bg-dark);
-      color: var(--text-main);
-      overflow: hidden;
-      line-height: 1.65;
-    }
-
-    /* ===== TYPOGRAPHY ===== */
-    h1 {
-      font-size: 32px;
-      margin: 0 0 24px 0;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    h2 {
-      font-size: 24px;
-      margin: 32px 0 16px;
-    }
-
-    h3 {
-      font-size: 18px;
-      margin: 24px 0 12px;
-    }
-
-    p {
-      margin-bottom: 16px;
-      line-height: 1.7;
-      color: #c9d1d9;
-    }
-
-    ul,
-    ol {
-      margin: 12px 0 18px 22px;
-    }
-
-    li {
-      margin-bottom: 8px;
-    }
-
-    code {
-      font-family: 'Fira Code', monospace;
-    }
-
-    pre {
-      background: var(--code-bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 16px;
-      margin: 20px 0;
-      overflow-x: auto;
-      line-height: 1.55;
-    }
-
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-
-    ::-webkit-scrollbar-track {
-      background: #1a2035;
-    }
-
-    ::-webkit-scrollbar-thumb {
-      background: #2d3748;
-      border-radius: 4px;
-    }
-
-    ::-webkit-scrollbar-thumb:hover {
-      background: #4a5568;
-    }
-
-    /* Custom Scrollbar for Modal Content */
-    .custom-scrollbar::-webkit-scrollbar {
-      width: 6px;
-    }
-
-    .custom-scrollbar::-webkit-scrollbar-track {
-      background: #151b2e;
-    }
-
-    .custom-scrollbar::-webkit-scrollbar-thumb {
-      background: #374151;
-      border-radius: 10px;
-    }
-
-    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-      background: #4b5563;
-    }
-
-    /* ===== LAYOUT ===== */
-    .container {
-      display: flex;
-      height: 100vh;
-    }
-
-    .main {
-      flex: 1;
-      padding: 40px;
-      overflow-y: auto;
-    }
-
-    .content {
-      max-width: 900px;
-      margin: auto;
-    }
-
-    /* ===== CARD ===== */
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 32px;
-      margin-bottom: 36px;
-    }
-
-    .card>*:last-child {
-      margin-bottom: 0;
-    }
-
-    /* ===== SIDEBAR ===== */
-    .sidebar {
-      width: var(--sidebar-width);
-      background: var(--bg-side);
-      border-right: 1px solid var(--border);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* --- NEW: Back Button Style --- */
-    .nav-back {
-      display: inline-flex;
-      align-items: center;
-      font-size: 13px;
-      color: var(--text-muted);
-      text-decoration: none;
-      margin-bottom: 20px;
-      /* Space between back button and logo */
-      transition: color 0.2s;
-    }
-
-    .nav-back:hover {
-      color: var(--accent);
-    }
-
-    .sidebar-brand h1 {
-      font-size: 20px;
-      color: var(--accent);
-      margin-bottom: 4px;
-      border: none;
-      padding: 0;
-    }
-
-    .sidebar-brand p {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 24px;
-    }
-
-    .sidebar-scroll {
-      flex: 1;
-      overflow-y: auto;
-    }
-
-    .nav-group {
-      margin-top: 28px;
-      font-size: 11px;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-      letter-spacing: 1px;
-    }
-
-    .nav-item {
-      display: block;
-      padding: 10px 14px;
-      margin-bottom: 4px;
-      border-radius: 6px;
-      font-size: 14px;
-      color: var(--text-muted);
-      text-decoration: none;
-      line-height: 1.4;
-    }
-
-    .nav-item:hover {
-      background: #21262d;
-      color: #fff;
-    }
-
-    .nav-item.active {
-      background: var(--accent);
-      color: #0b1120;
-      font-weight: bold;
-    }
-
-    .nav-item.sub {
-      font-size: 13px;
-    }
-
-    .sub-menu {
-      padding-left: 15px;
-      display: none;
-    }
-
-    .sub-menu.open {
-      display: block;
-    }
-
-    .sidebar-footer {
-      border-top: 1px solid var(--border);
-      padding-top: 20px;
-    }
-
-    .board-selector label {
-      font-size: 11px;
-      color: var(--text-muted);
-      display: block;
-      margin-bottom: 6px;
-    }
-
-    .board-selector select {
-      width: 100%;
-      background: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      padding: 8px;
-      border-radius: 6px;
-    }
-
-    /* ===== FOOTER NAV ===== */
-    .nav-buttons {
-      position: fixed;
-      left: calc(var(--sidebar-width) + 40px);
-      right: 40px;
-      bottom: 24px;
-      display: flex;
-      justify-content: space-between;
-      background: rgba(22, 27, 34, 0.95);
-      border: 1px solid var(--border);
-      padding: 12px 20px;
-      border-radius: 12px;
-    }
-
-    .nav-btn {
-      background: #21262d;
-      color: white;
-      padding: 10px 20px;
-      border-radius: 8px;
-      text-decoration: none;
-    }
-
-    .nav-btn.hidden {
-      visibility: hidden;
-    }
-
-    /* ===== IMAGE MAGNIFICATION ===== */
-    .zoomable {
-      cursor: zoom-in;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .zoomable:hover {
-      transform: scale(1.02);
-      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
-    }
-
-    #img-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.88);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 9999;
-    }
-
-    #img-modal img {
-      max-width: 92vw;
-      max-height: 92vh;
-      border-radius: 10px;
-      cursor: zoom-out;
-      background: #000;
-    }
-  </style>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlutoBlocks V4 | Projects and Guide Book</title>
+    <link rel="icon" type="image/png" href="./block-guide/gbassets/logo.png">
+    <link href="./block-guide/style.css" rel="stylesheet">
+    <link href="./assets/projects.css" rel="stylesheet">
 </head>
 
 <body>
 
-  <div class="container">
-
-    <aside class="sidebar">
-
-      <div class="sidebar-brand">
-        <h1>Pluto Project Book</h1>
-        <p>Using PlutoBlocks</p>
-      </div>
-
-      <nav class="sidebar-scroll">
-        <div class="nav-group">Basics</div>
-
-        <a href="#intro" class="nav-item">Introduction</a>
-        <a href="#compatibility" class="nav-item">Compatibility</a>
-        <a href="#platform" class="nav-item">Platform</a>
-        <div class="sub-menu" id="platform-sub">
-          <a href="#primus" class="nav-item sub">Primus Hardware</a>
-          <a href="#magis" class="nav-item sub">Magis Software</a>
+    <aside id="sidebar" class="rail" aria-label="Project book contents">
+        <a href="#home" class="brand">
+            <img src="block-guide/gbassets/logo.png" alt="">
+            <div>
+                <h1>PlutoBlocks V4</h1>
+                <p>Project Book</p>
+            </div>
+        </a>
+        <div class="switch" role="navigation" aria-label="Books">
+            <a href="./" aria-current="page">Projects</a>
+            <a href="block-guide/">Guide book</a>
         </div>
-
-        <a href="block-guide/" class="nav-item">Block guide</a>
-
-        <div class="nav-group">Projects</div>
-        <div id="projects-nav"></div>
-      </nav>
-
-      <div class="sidebar-footer">
-        <div class="board-selector">
-          <label>
-            <h3>Select Flightcontroller</h3>
-          </label>
-          <select id="board-select">
-            <option value="primus-x2">Primus X2 / V5</option>
-            <option value="primus-v4">Primus X / V4</option>
-          </select>
+        <div class="board">
+            <label for="board-select">Flight controller</label>
+            <select id="board-select">
+                <option value="primus-x2">Primus X2 / V5</option>
+                <option value="primus-v4">Primus X / V4 (older)</option>
+            </select>
         </div>
-      </div>
+        <nav id="rail-nav" aria-label="Pages"></nav>
+        <a href="Pluto-Blocks-Project-Book-Primus-V5-X2.pdf" class="pdf-button" id="pdf-link" download><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download PDF book</a>
     </aside>
+    <div class="scrim" id="scrim"></div>
 
-    <main class="main">
-      <div class="content" id="main-content"></div>
+    <header class="topbar">
+        <span>PlutoBlocks V4</span>
+        <button type="button" id="menuBtn" aria-label="Menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+    </header>
+
+    <main>
+        <div class="content">
+            <div id="page"></div>
+            <footer>&copy; 2026 Drona Aviation.</footer>
+        </div>
     </main>
-  </div>
 
-  <div class="nav-buttons">
-    <a id="btn-prev" class="nav-btn">← Back</a>
-    <a id="btn-next" class="nav-btn">Next →</a>
-  </div>
+    <dialog id="zoom" aria-label="Larger picture"><img alt=""></dialog>
 
-  <script>
-    let boardData = {};
-    let activeOrder = [];
+    <template id="home">
+        <h2 class="home-title">Learn to program Pluto with C++ blocks</h2>
+        <p class="intro">Build each project step by step. Open the guide book when you want to know what a block does.</p>
+        <div class="doors">
+            <a class="door" href="#intro">
+                <span class="door-art"><img src="assets/img/31.png" alt="" class="cover"></span>
+                <strong>Projects</strong>
+                <span>From lighting one LED to calling Pluto back to you. Start with the introduction.</span>
+            </a>
+            <a class="door" href="block-guide/">
+                <span class="door-art"><img src="block-guide/pyassets/pluto_take_off.png" alt="" style="width: 290px;"></span>
+                <strong>Guide book</strong>
+                <span>What every block does, with a picture and a tip. Choose C++ or Python blocks.</span>
+            </a>
+        </div>
+        <div id="home-projects"></div>
+    </template>
 
-    const boardSelect = document.getElementById('board-select');
-    const contentArea = document.getElementById('main-content');
-    const prevBtn = document.getElementById('btn-prev');
-    const nextBtn = document.getElementById('btn-next');
-    const platformSub = document.getElementById('platform-sub');
-
-    async function loadContent() {
-      const board = boardSelect.value;
-      const res = await fetch(`assets/${board}.json`);
-      boardData = await res.json();
-
-      activeOrder = boardData._meta?.order || Object.keys(boardData).filter(k => k !== "_meta");
-
-      renderProjectsNav();
-
-      const hash = location.hash.replace('#', '');
-      const current = activeOrder.includes(hash) ? hash : activeOrder[0];
-
-      renderSection(current);
-    }
-
-    function renderProjectsNav() {
-      const nav = document.getElementById('projects-nav');
-      nav.innerHTML = '';
-
-      const groups = boardData._meta?.groups;
-
-      // 🔁 Fallback: behave like old version if no groups exist
-      if (!groups) {
-        activeOrder
-          .filter(id => /^p\d+/.test(id))
-          .forEach(id => {
-            const a = document.createElement('a');
-            a.href = `#${id}`;
-            a.className = 'nav-item';
-            a.textContent = boardData[id].title;
-            nav.appendChild(a);
-          });
-        return;
-      }
-
-      // ✅ Grouped rendering
-      groups.forEach(group => {
-        const heading = document.createElement('div');
-        heading.className = 'nav-group';
-        heading.textContent = group.title;
-        nav.appendChild(heading);
-
-        group.items.forEach(id => {
-          if (!boardData[id]) return;
-
-          const a = document.createElement('a');
-          a.href = `#${id}`;
-          a.className = 'nav-item';
-          a.textContent = boardData[id].title;
-          nav.appendChild(a);
-        });
-      });
-    }
-
-
-
-    function renderSection(id) {
-      const data = boardData[id];
-      contentArea.innerHTML = `<h1>${data.title}</h1>${data.html}`;
-
-      document.querySelectorAll('.nav-item').forEach(n =>
-        n.classList.toggle('active', n.getAttribute('href') === `#${id}`)
-      );
-
-      platformSub.classList.toggle('open', ['platform', 'primus', 'magis'].includes(id));
-      updatePagination(id);
-      enableImageZoom();
-    }
-
-    function updatePagination(id) {
-      const i = activeOrder.indexOf(id);
-
-      prevBtn.classList.toggle('hidden', i <= 0);
-      nextBtn.classList.toggle('hidden', i >= activeOrder.length - 1);
-
-      if (i > 0) prevBtn.href = `#${activeOrder[i - 1]}`;
-      if (i < activeOrder.length - 1) nextBtn.href = `#${activeOrder[i + 1]}`;
-    }
-
-    boardSelect.onchange = () => {
-      localStorage.setItem('board', boardSelect.value);
-      loadContent();
-    };
-
-    window.onhashchange = () => renderSection(location.hash.replace('#', ''));
-    window.onload = () => {
-      boardSelect.value = localStorage.getItem('board') || boardSelect.value;
-      loadContent();
-    };
-
-    function enableImageZoom() {
-      document.querySelectorAll('.content img').forEach(img => {
-        img.classList.add('zoomable');
-
-        img.onclick = () => {
-          const modal = document.getElementById('img-modal');
-          const modalImg = document.getElementById('img-modal-img');
-
-          modalImg.src = img.src;
-          modalImg.alt = img.alt || '';
-          modal.style.display = 'flex';
+    <script>
+        const ICONS = {
+            home: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+            intro: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>',
+            compatibility: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></svg>',
+            platform: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>',
+            primus: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618l1.45-5.412Z"/><path d="M12 12v.01"/></svg>',
+            magis: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 11 2-2-2-2"/><path d="M11 13h4"/><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/></svg>'
         };
-      });
-    }
-    window.addEventListener('DOMContentLoaded', () => {
-      const modal = document.getElementById('img-modal');
+        const NAMES = { intro: 'Introduction', compatibility: 'Compatibility', platform: 'Platform', primus: 'Primus hardware', magis: 'Magis software' };
+        const COLOURS = ['#48F1B0', '#7DDAFE', '#FF9D5C', '#DC77FB'];
 
-      modal.onclick = () => {
-        modal.style.display = 'none';
-      };
-    });
+        const $ = (id) => document.getElementById(id);
+        const sidebar = $('sidebar'), page = $('page'), nav = $('rail-nav'), boardSelect = $('board-select'), menuBtn = $('menuBtn'), zoom = $('zoom');
+        let book = {}, order = [];
 
+        // "Project 3: Spirit Level" -> ["3", "Spirit Level"]
+        const split = (id) => {
+            const m = book[id].title.match(/^Project (\d+)(?:: (.*))?$/);
+            return m ? [m[1], m[2] || book[id].title] : ['', book[id].title];
+        };
+        const el = (tag, className, text) => {
+            const node = document.createElement(tag);
+            if (className) node.className = className;
+            if (text) node.textContent = text;
+            return node;
+        };
+        const tile = (id) => {
+            const t = el('span', 'tile');
+            const g = (book._meta.groups || []).findIndex(x => x.items.includes(id));
+            t.style.setProperty('--family', g < 0 ? '#CDEBFF' : COLOURS[g % COLOURS.length]);
+            if (g < 0) t.innerHTML = ICONS[id] || ICONS.intro;
+            else t.textContent = split(id)[0];
+            return t;
+        };
+        const pageLink = (id, className) => {
+            const a = el('a', className);
+            a.href = `#${id}`;
+            a.append(tile(id), el('span', '', NAMES[id] || split(id)[1]));
+            return a;
+        };
+        const groups = () => book._meta.groups || [{ title: 'Projects', items: order.filter(id => /^p\d+$/.test(id)) }];
 
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') {
-        document.getElementById('img-modal').style.display = 'none';
-      }
-    });
+        async function loadBoard() {
+            const board = boardSelect.value;
+            try {
+                const res = await fetch(`assets/${board}.json`);
+                if (!res.ok) throw new Error(res.status);
+                book = await res.json();
+            } catch {
+                page.replaceChildren(el('p', 'intro', 'The project book did not load. Check your internet connection and refresh the page.'));
+                return;
+            }
+            order = book._meta.order || Object.keys(book).filter(k => k !== '_meta');
 
+            const home = el('a', 'sidebar-item');
+            home.href = '#home';
+            const homeTile = el('span', 'tile');
+            homeTile.style.setProperty('--family', '#CDEBFF');
+            homeTile.innerHTML = ICONS.home;
+            home.append(homeTile, el('span', '', 'Start'));
+            const inGroups = groups().flatMap(g => g.items);
+            nav.replaceChildren(home, ...order.filter(id => !inGroups.includes(id)).map(id => pageLink(id, 'sidebar-item')));
+            groups().forEach(g => nav.append(el('p', 'rail-label', g.title), ...g.items.filter(id => book[id]).map(id => pageLink(id, 'sidebar-item'))));
 
-  </script>
-  <div id="img-modal">
-    <img id="img-modal-img" alt="">
-  </div>
+            // The PDF book covers Primus X2 / V5 only
+            $('pdf-link').hidden = board !== 'primus-x2';
+            render();
+        }
 
+        function renderHome() {
+            page.replaceChildren($('home').content.cloneNode(true));
+            groups().forEach(g => {
+                const list = el('div', 'project-list');
+                list.append(...g.items.filter(id => book[id]).map(id => pageLink(id, 'project')));
+                $('home-projects').append(el('h3', 'group-title', g.title), list);
+            });
+        }
+
+        function renderPage(id) {
+            const group = groups().find(g => g.items.includes(id));
+            const title = el('h2', 'section-title');
+            title.append(tile(id), el('span', '', group ? split(id)[1] : book[id].title.replace(/^[\d.]+\s+/, '')));
+            const body = el('article', 'page-body');
+            body.innerHTML = book[id].html;
+            body.querySelectorAll('img').forEach(img => {
+                const button = el('button', 'zoom-button');
+                button.type = 'button';
+                button.setAttribute('aria-label', `Show larger: ${img.alt}`);
+                img.replaceWith(button);
+                button.append(img);
+                button.onclick = () => {
+                    const big = zoom.querySelector('img');
+                    big.src = img.src;
+                    big.alt = img.alt;
+                    zoom.showModal();
+                };
+            });
+
+            const i = order.indexOf(id);
+            const pager = el('div', 'pager');
+            [[order[i - 1], 'Back', 'prev'], [order[i + 1], 'Next', 'next']].forEach(([to, label, side]) => {
+                if (!to) return;
+                const a = el('a', side);
+                a.href = `#${to}`;
+                a.append(el('small', '', label), el('span', '', NAMES[to] || split(to)[1]));
+                pager.append(a);
+            });
+            page.replaceChildren(title, body, pager);
+            if (group) page.prepend(el('p', 'group-name', group.title));
+        }
+
+        function render() {
+            if (!book._meta) return;
+            const hash = location.hash.slice(1);
+            const id = order.includes(hash) ? hash : 'home';
+            if (zoom.open) zoom.close();
+            if (id === 'home') renderHome(); else renderPage(id);
+            document.title = id === 'home' ? 'PlutoBlocks V4 | Projects and Guide Book' : `${NAMES[id] || split(id)[1]} | PlutoBlocks V4`;
+            nav.querySelectorAll('.sidebar-item').forEach(a => {
+                const current = a.hash === `#${id}`;
+                a.classList.toggle('active', current);
+                if (!current) return a.removeAttribute('aria-current');
+                a.setAttribute('aria-current', 'page');
+                const top = a.offsetTop - nav.offsetTop;
+                if (top < nav.scrollTop || top + a.offsetHeight > nav.scrollTop + nav.clientHeight) nav.scrollTop = top - nav.clientHeight / 2;
+            });
+            setMenu(false);
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        const setMenu = (open) => {
+            sidebar.classList.toggle('open', open);
+            menuBtn.setAttribute('aria-expanded', open);
+        };
+        menuBtn.addEventListener('click', () => setMenu(!sidebar.classList.contains('open')));
+        $('scrim').addEventListener('click', () => setMenu(false));
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+        zoom.addEventListener('click', () => zoom.close());
+
+        boardSelect.addEventListener('change', () => {
+            localStorage.setItem('board', boardSelect.value);
+            loadBoard();
+        });
+        window.addEventListener('hashchange', render);
+
+        const saved = localStorage.getItem('board');
+        if ([...boardSelect.options].some(o => o.value === saved)) boardSelect.value = saved;
+        loadBoard();
+    </script>
 
 </body>
 
