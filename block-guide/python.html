@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlutoBlocks V4 | Python Block Guide</title>
+    <link rel="icon" type="image/png" href="./gbassets/logo.png">
+    <link href="./style.css" rel="stylesheet">
+    <style>@page { @bottom-left { content: "PlutoBlocks V4 \00B7  Python Block Guide"; } }</style>
+</head>
+
+<body>
+
+    <aside id="sidebar" class="rail" aria-label="Guide contents">
+        <a href="../" class="brand">
+            <img src="gbassets/logo.png" alt="">
+            <div>
+                <h1>PlutoBlocks V4</h1>
+                <p>Python Block Guide</p>
+            </div>
+        </a>
+        <div class="switch" role="navigation" aria-label="Books">
+            <a href="../">Projects</a>
+            <a href="./" aria-current="page">Guide book</a>
+        </div>
+        <p class="switch-label">Block language</p>
+        <div class="switch" role="navigation" aria-label="Block language">
+            <a href="./">C++</a>
+            <a href="python.html" aria-current="page">Python</a>
+        </div>
+        <p class="rail-label">Python blocks</p>
+        <nav aria-label="Block categories">
+            <a href="#First" class="sidebar-item"><span class="tile" style="--family: #48F1B0"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22h20"/><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"/></svg></span>Your first flight</a>
+            <a href="#Start" class="sidebar-item"><span class="tile" style="--family: #F5BE7D"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></svg></span>Start and Stop</a>
+            <a href="#Connection" class="sidebar-item"><span class="tile" style="--family: #7DF0FA"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></svg></span>Connection</a>
+            <a href="#Command" class="sidebar-item"><span class="tile" style="--family: #48F1B0"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22h20"/><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"/></svg></span>Flight Command</a>
+            <a href="#Remote" class="sidebar-item"><span class="tile" style="--family: #F7D3BA"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg></span>Remote Control</a>
+            <a href="#Motor" class="sidebar-item"><span class="tile" style="--family: #FF9D5C"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618l1.45-5.412Z"/><path d="M12 12v.01"/></svg></span>Motor Drive</a>
+            <a href="#Sensor" class="sidebar-item"><span class="tile" style="--family: #FEE2A3"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span>Sensor Data</a>
+            <a href="#State" class="sidebar-item"><span class="tile" style="--family: #C0FBB6"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg></span>Current State</a>
+            <a href="#Keys" class="sidebar-item"><span class="tile" style="--family: #D7A5FF"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg></span>Keys</a>
+            <a href="#Timers" class="sidebar-item"><span class="tile" style="--family: #7DDAFE"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg></span>Timers</a>
+            <a href="#Logic" class="sidebar-item"><span class="tile" style="--family: #9C7EF1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg></span>Logic</a>
+            <a href="#Loops" class="sidebar-item"><span class="tile" style="--family: #DC77FB"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 3-3 3 3"/><path d="M13 18H7a2 2 0 0 1-2-2V6"/><path d="m22 15-3 3-3-3"/><path d="M11 6h6a2 2 0 0 1 2 2v10"/></svg></span>Loops</a>
+            <a href="#Math" class="sidebar-item"><span class="tile" style="--family: #B8F25C"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></span>Math</a>
+            <a href="#Variables" class="sidebar-item"><span class="tile" style="--family: #A1B7FD"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21s-4-3-4-9 4-9 4-9"/><path d="M16 3s4 3 4 9-4 9-4 9"/><line x1="15" x2="9" y1="9" y2="15"/><line x1="9" x2="15" y1="9" y2="15"/></svg></span>Variables</a>
+            <a href="#Lists" class="sidebar-item"><span class="tile" style="--family: #CDC8FF"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg></span>Lists</a>
+            <a href="#Text" class="sidebar-item"><span class="tile" style="--family: #CDEBFF"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16"/><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"/><path d="M9 20h6"/></svg></span>Text</a>
+            <a href="#Conversion" class="sidebar-item"><span class="tile" style="--family: #FAFACD"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></span>Conversion</a>
+            <a href="#Console" class="sidebar-item"><span class="tile" style="--family: #E3E7FF"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 11 2-2-2-2"/><path d="M11 13h4"/><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/></svg></span>Console</a>
+            <a href="#Function" class="sidebar-item"><span class="tile" style="--family: #FE9AB2"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><path d="M9 17c2 0 2.8-1 2.8-2.8V10c0-2 1-3.3 3.2-3"/><path d="M9 11.2h5.7"/></svg></span>Create Function</a>
+            <a href="#Files" class="sidebar-item"><span class="tile" style="--family: #FACDDC"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/><path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z"/><path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"/></svg></span>Files and Messages</a>
+            <a href="#Camera" class="sidebar-item"><span class="tile" style="--family: #FF96E1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></svg></span>Camera</a>
+            <a href="#Vision" class="sidebar-item"><span class="tile" style="--family: #7DFAE1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></svg></span>Vision</a>
+            <a href="#Gestures" class="sidebar-item"><span class="tile" style="--family: #FAB49B"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></span>Gestures</a>
+            <a href="#Objects" class="sidebar-item"><span class="tile" style="--family: #FAFF82"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>Objects</a>
+            <a href="#Models" class="sidebar-item"><span class="tile" style="--family: #FAC8FF"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18V5"/><path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4"/><path d="M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5"/><path d="M17.997 5.125a4 4 0 0 1 2.526 5.77"/><path d="M18 18a4 4 0 0 0 2-7.464"/><path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517"/><path d="M6 18a4 4 0 0 1-2-7.464"/><path d="M6.003 5.125a4 4 0 0 0-2.526 5.77"/></svg></span>Models</a>
+            <a href="#Datalog" class="sidebar-item"><span class="tile" style="--family: #CDFAE1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg></span>Data Log</a>
+        </nav>
+        <button type="button" onclick="exportToPDF()" class="pdf-button" id="pdfBtn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Save as PDF</button>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <header class="topbar">
+        <span>PlutoBlocks V4</span>
+        <button type="button" id="menuBtn" aria-label="Menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+    </header>
+
+    <main>
+        <div class="content">
+                <div class="print-title">
+                    <img src="gbassets/logo.png" alt="">
+                    <div><strong>PlutoBlocks V4</strong><span>Python Block Guide</span></div>
+                </div>
+                <section id="First">
+                    <h2 class="section-title"><span class="tile" style="--family: #48F1B0"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22h20"/><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"/></svg></span>Your first flight</h2>
+                    <p class="intro">Python blocks run on your computer and fly Pluto over Wi-Fi. Build this program to take off, move forward and back, and land.</p>
+                    <div class="cards">
+                        <article class="card full first">
+                            <img src="pyassets/first_flight.png" alt="When Run starts, set up Pluto in drone mode, connect to Pluto, take off then wait 3 seconds, move forward for 1 second, move backward for 1 second, land, disconnect" style="width: 445px;">
+                            <ol>
+                                <li>Put Pluto on the floor with clear space around it.</li>
+                                <li>Turn Pluto on and join its Wi-Fi on your computer.</li>
+                                <li>Build the program and press Run.</li>
+                                <li>To stop early, press Esc. Pluto lands.</li>
+                            </ol>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Start and Stop -->
+                <section id="Start">
+                    <h2 class="section-title"><span class="tile" style="--family: #F5BE7D"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></svg></span>Start and Stop</h2>
+                    <p class="intro">Every Python program starts with When Run starts. Land now is always there to bring Pluto down.</p>
+                    <div class="cards">
+                        <article class="card">
+                            <img src="pyassets/pluto_start.png" alt="When Run starts block" style="width: 176px;" loading="lazy" width="176" height="89">
+                            <p>Runs the blocks under it, in order, when you press Run. Every program has one.</p>
+                            <p class="tip"><span>Tip:</span> Put Set up Pluto and Connect to Pluto first.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/pluto_land_now.png" alt="Land now Esc block" style="width: 167px;" loading="lazy" width="167" height="84">
+                            <p>Starts landing straight away, wherever Pluto is. The Esc key does the same.</p>
+                            <p class="tip"><span>Tip:</span> Put it after a risky move.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/py_every_picture.png" alt="Every camera picture block" style="width: 213px;" loading="lazy" width="213" height="89">
+                            <p>Runs the blocks under it for each new picture from the camera. Needs the OpenCV vision add-on.</p>
+                            <p class="tip"><span>Tip:</span> Add Show picture to see the video.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/py_picture.png" alt="picture block" style="width: 109px;" loading="lazy" width="109" height="49">
+                            <p>Gives the newest camera picture. Use it under Every camera picture.</p>
+                            <p class="tip"><span>Tip:</span> Drop it into any Vision block.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Connection -->
+                <section id="Connection">
+                    <h2 class="section-title"><span class="tile" style="--family: #7DF0FA"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></svg></span>Connection</h2>
+                    <p class="intro">Connect to Pluto over Wi-Fi before you fly. Pick Pluto 2, 3 or 4 to fly more than one drone.</p>
+                    <div class="cards">
+                        <article class="card">
+                            <img src="pyassets/pluto_init.png" alt="Set up Pluto in drone mode block" style="width: 292px;" loading="lazy" width="292" height="84">
+                            <p>Gets the program ready to talk to Pluto. Pick camera mode for the camera add-on.</p>
+                            <p class="tip"><span>Tip:</span> Put it right under When Run starts.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/pluto_connection_default.png" alt="Connect to Pluto Pluto block" style="width: 191px;" loading="lazy" width="191" height="84">
+                            <p>Connects to Pluto over its Wi-Fi.</p>
+                            <p class="tip"><span>Tip:</span> Join Pluto’s Wi-Fi on your computer first.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="pyassets/pluto_connect.png" alt="Connect to Pluto at 192.168.1.100 Then waits 1 second. block" style="width: 375px;" loading="lazy" width="375" height="118">
+                            <p>Connects to Pluto at the address you type, then waits 1 second.</p>
+                            <p class="tip"><span>Tip:</span> Use it to fly a second drone.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/pluto_is_connected.png" alt="Pluto Pluto is connected block" style="width: 212px;" loading="lazy" width="212" height="49">
+                            <p>True when the connection to Pluto is working.</p>
+                            <p class="tip"><span>Tip:</span> If connected, then take off.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="pyassets/py_wait_connected.png" alt="Wait until Pluto is connected, at most ( 5) seconds block" style="width: 460px;" loading="lazy" width="460" height="84">
+                            <p>Waits for another part of the program to connect, or until the time is up.</p>
+                            <p class="tip"><span>Tip:</span> 5 waits at most 5 seconds.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/pluto_disconnect.png" alt="Disconnect from Pluto Pluto block" style="width: 231px;" loading="lazy" width="231" height="84">
+                            <p>Ends the connection to Pluto.</p>
+                            <p class="tip"><span>Tip:</span> Put it last in your program.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/pluto_dev_mode.png" alt="Pluto Turn Pluto&#x27;s logs on block" style="width: 234px;" loading="lazy" width="234" height="84">
+                            <p>Shows or hides Pluto’s own messages in the Pluto Monitor.</p>
+                            <p class="tip"><span>Tip:</span> Turn it on to find a problem.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Flight Command -->
+                <section id="Command">
+                    <h2 class="section-title"><span class="tile" style="--family: #48F1B0"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22h20"/><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"/></svg></span>Flight Command</h2>
+                    <p class="intro">Arm, take off and land.</p>
+                    <div class="cards pairs">
+                        <article class="card">
+                            <img src="pyassets/pluto_arm_disarm.png" alt="Pluto Arm motors Motors spin slowly. Pluto stays on the ground. block" style="width: 323px;" loading="lazy" width="323" height="118">
+                            <p>Starts or stops the motors. Disarm stops them at once, even in the air.</p>
+                            <p class="tip"><span>Tip:</span> Keep your hands away from the propellers.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/pluto_calibrate.png" alt="Pluto Calibrate the accelerometer (keep Pluto flat) Keep Pluto still. Then waits 1 second. block" style="width: 454px;" loading="lazy" width="454" height="118">
+                            <p>Resets the accelerometer or the compass. Pluto must be still and disarmed.</p>
+                            <p class="tip"><span>Tip:</span> Put Pluto on a flat table for the accelerometer.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/pluto_take_off.png" alt="Pluto Take off, then wait 3 seconds block" style="width: 292px;" loading="lazy" width="292" height="84">
+                            <p>Lifts off and hovers, then waits so Pluto can steady itself.</p>
+                            <p class="tip"><span>Tip:</span> 3 starts the next block after 3 seconds.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/pluto_land.png" alt="Pluto Land, then turn motors off after 3 seconds block" style="width: 365px;" loading="lazy" width="365" height="84">
+                            <p>Comes down and lands. The motors stop 3 seconds after landing starts.</p>
+                            <p class="tip"><span>Tip:</span> End every flight with it.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Remote Control -->
+                <section id="Remote" class="long">
+                    <h2 class="section-title"><span class="tile" style="--family: #F7D3BA"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg></span>Remote Control</h2>
+                    <p class="intro">Fly in any direction, or move the control sticks yourself.</p>
+                    <div class="cards">
+                        <article class="card wide">
+                            <img src="pyassets/py_move_for.png" alt="Pluto Move forward for ( 1) seconds, then stop block" style="width: 436px;" loading="lazy" width="436" height="84">
+                            <p>Moves for the time you set, then stops.</p>
+                            <p class="tip"><span>Tip:</span> Forward for 1 is one step forward.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/py_move.png" alt="Pluto Move forward block" style="width: 198px;" loading="lazy" width="198" height="84">
+                            <p>Starts moving, and keeps going until you reset the sticks.</p>
+                            <p class="tip"><span>Tip:</span> Follow it with Reset sticks to the middle.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="pyassets/pluto_move.png" alt="Pluto Fly forward for ( 1) seconds block" style="width: 337px;" loading="lazy" width="337" height="84">
+                            <p>Flies forward, back, left or right. The next block starts after the time you set.</p>
+                            <p class="tip"><span>Tip:</span> Forward for 1, then back for 1.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="pyassets/pluto_yaw.png" alt="Pluto Turn left for ( 1) seconds block" style="width: 322px;" loading="lazy" width="322" height="84">
+                            <p>Turns left or right on the spot. The next block starts after the time you set.</p>
+                            <p class="tip"><span>Tip:</span> Look around with the camera.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/pluto_altitude.png" alt="Pluto Go up for ( 1) seconds block" style="width: 295px;" loading="lazy" width="295" height="84">
+                            <p>Goes up or down. The next block starts after the time you set.</p>
+                            <p class="tip"><span>Tip:</span> Keep clear of the ceiling.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/pluto_set_rc.png" alt="Pluto Set roll stick to ( 1500) Skips Pluto&#x27;s flight helpers. block" style="width: 297px;" loading="lazy" width="297" height="118">
+                            <p>Moves one stick, from 1000 to 2000. Nothing checks that it is safe.</p>
+                            <p class="tip"><span>Tip:</span> 1500 is the middle.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/pluto_get_rc.png" alt="Pluto roll stick value block" style="width: 207px;" loading="lazy" width="207" height="49">
+                            <p>Gives the position of one stick.</p>
+                            <p class="tip"><span>Tip:</span> Print the throttle.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/pluto_reset_rc.png" alt="Pluto Reset sticks to the middle block" style="width: 245px;" loading="lazy" width="245" height="84">
+                            <p>Puts roll, pitch, yaw and throttle back to their resting values.</p>
+                            <p class="tip"><span>Tip:</span> Use it after you set a stick.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/pluto_trim.png" alt="Pluto Trim roll ( 0) pitch ( 0) block" style="width: 276px;" loading="lazy" width="276" height="84">
+                            <p>Corrects drift so Pluto hovers straight, from -1000 to 1000.</p>
+                            <p class="tip"><span>Tip:</span> Change it a little at a time.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Motor Drive -->
+                <section id="Motor">
+                    <h2 class="section-title"><span class="tile" style="--family: #FF9D5C"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618l1.45-5.412Z"/><path d="M12 12v.01"/></svg></span>Motor Drive</h2>
+                    <p class="intro">Set the speed of one motor. Nothing checks that it is safe, so keep Pluto on the ground.</p>
+                    <div class="cards pairs">
+                        <article class="card">
+                            <img src="pyassets/pluto_motor_m5_speed.png" alt="Set motor M5 (top left) speed to ( 1000) Skips Pluto&#x27;s flight helpers. block" style="width: 373px;" loading="lazy" width="373" height="118">
+                            <p>Sets the speed of the top left motor, from 1000 to 2000.</p>
+                            <p class="tip"><span>Tip:</span> 1000 is the slowest.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/pluto_motor_m6_speed.png" alt="Set motor M6 (bottom left) speed to ( 1000) Skips Pluto&#x27;s flight helpers. block" style="width: 403px;" loading="lazy" width="403" height="118">
+                            <p>Sets the speed of the bottom left motor, from 1000 to 2000.</p>
+                            <p class="tip"><span>Tip:</span> Speed it up a little at a time.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/pluto_motor_m7_speed.png" alt="Set motor M7 (bottom right) speed to ( 1000) Skips Pluto&#x27;s flight helpers. block" style="width: 411px;" loading="lazy" width="411" height="118">
+                            <p>Sets the speed of the bottom right motor, from 1000 to 2000.</p>
+                            <p class="tip"><span>Tip:</span> Test one propeller on its own.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/pluto_motor_m8_speed.png" alt="Set motor M8 (top right) speed to ( 1000) Skips Pluto&#x27;s flight helpers. block" style="width: 382px;" loading="lazy" width="382" height="118">
+                            <p>Sets the speed of the top right motor, from 1000 to 2000.</p>
+                            <p class="tip"><span>Tip:</span> Compare it with another motor.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Sensor Data -->
+                <section id="Sensor">
+                    <h2 class="section-title"><span class="tile" style="--family: #FEE2A3"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span>Sensor Data</h2>
+                    <p class="intro">Read Pluto’s battery and motion sensors.</p>
+                    <div class="cards pairs">
+                        <article class="card">
+                            <img src="pyassets/pluto_get_battery.png" alt="Battery percent block" style="width: 210px;" loading="lazy" width="210" height="49">
+                            <p>Gives the battery percent, voltage, current, capacity left or level. Some need newer Pluto firmware.</p>
+                            <p class="tip"><span>Tip:</span> Land when the percent is low.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/pluto_get_imu.png" alt="Raw accelerometer reading, X axis block" style="width: 392px;" loading="lazy" width="392" height="49">
+                            <p>Gives the raw number from the accelerometer, gyroscope or magnetometer on one axis.</p>
+                            <p class="tip"><span>Tip:</span> Turn Pluto and watch the gyroscope.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Current State -->
+                <section id="State">
+                    <h2 class="section-title"><span class="tile" style="--family: #C0FBB6"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg></span>Current State</h2>
+                    <p class="intro">Find out Pluto’s tilt, direction and height right now.</p>
+                    <div class="cards pairs">
+                        <article class="card">
+                            <img src="pyassets/pluto_get_angle.png" alt="Pluto&#x27;s roll angle in degrees block" style="width: 307px;" loading="lazy" width="307" height="49">
+                            <p>Gives the roll, pitch or yaw angle in degrees.</p>
+                            <p class="tip"><span>Tip:</span> Roll 0 means level.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/pluto_get_altitude.png" alt="Pluto&#x27;s height in cm block" style="width: 248px;" loading="lazy" width="248" height="49">
+                            <p>Gives the height in cm, or how fast Pluto is climbing.</p>
+                            <p class="tip"><span>Tip:</span> Print the height while you fly.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Keys -->
+                <section id="Keys">
+                    <h2 class="section-title"><span class="tile" style="--family: #D7A5FF"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg></span>Keys</h2>
+                    <p class="intro">Fly Pluto from your keyboard. Esc is always Land now.</p>
+                    <div class="cards">
+                        <article class="card">
+                            <img src="pyassets/py_when_key_pressed.png" alt="When key a is pressed block" style="width: 260px;" loading="lazy" width="260" height="89">
+                            <p>Runs the blocks under it when you press the key, while PlutoBlocks is in front.</p>
+                            <p class="tip"><span>Tip:</span> Move forward with w.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/py_when_key_released.png" alt="When key a is released block" style="width: 264px;" loading="lazy" width="264" height="89">
+                            <p>Runs the blocks under it when you let go of the key.</p>
+                            <p class="tip"><span>Tip:</span> Reset the sticks here.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/py_key_held.png" alt="key a is held down block" style="width: 245px;" loading="lazy" width="245" height="49">
+                            <p>True while you hold the key down.</p>
+                            <p class="tip"><span>Tip:</span> If space is held down, go up.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Timers -->
+                <section id="Timers">
+                    <h2 class="section-title"><span class="tile" style="--family: #7DDAFE"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg></span>Timers</h2>
+                    <p class="intro">Wait, count seconds and steady a changing value.</p>
+                    <div class="cards pairs">
+                        <article class="card">
+                            <img src="pyassets/time_delay.png" alt="Wait ( 1) seconds block" style="width: 222px;" loading="lazy" width="222" height="84">
+                            <p>Pauses the program. Pluto keeps doing what it was doing.</p>
+                            <p class="tip"><span>Tip:</span> Wait 1 to hover for a second.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/py_seconds.png" alt="seconds since Run block" style="width: 190px;" loading="lazy" width="190" height="49">
+                            <p>Gives how long the program has been running, in seconds.</p>
+                            <p class="tip"><span>Tip:</span> Use it as the time in a data log.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/py_steady.png" alt="… has been true for ( 1) seconds block" style="width: 375px;" loading="lazy" width="375" height="49">
+                            <p>True when something has stayed true for the whole time.</p>
+                            <p class="tip"><span>Tip:</span> A face seen for 1 second.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/py_cooldown.png" alt="At most once every ( 3) seconds … block" style="width: 330px;" loading="lazy" width="330" height="157">
+                            <p>Runs the blocks inside, then skips them until the time has passed.</p>
+                            <p class="tip"><span>Tip:</span> Take one photo every 3 seconds, not 30.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/py_most_common.png" alt="most common value of … over the last ( 1) seconds block" style="width: 499px;" loading="lazy" width="499" height="49">
+                            <p>Gives the value seen most often lately, so it does not flicker.</p>
+                            <p class="tip"><span>Tip:</span> Use it to count people.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Logic -->
+                <section id="Logic">
+                    <h2 class="section-title"><span class="tile" style="--family: #9C7EF1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg></span>Logic</h2>
+                    <p class="intro">Make decisions in your program.</p>
+                    <div class="cards">
+                        <article class="card">
+                            <img src="pyassets/controls_if.png" alt="if … do … block" style="width: 167px;" loading="lazy" width="167" height="157">
+                            <p>Runs the blocks inside only when something is true.</p>
+                            <p class="tip"><span>Tip:</span> If the battery is low, land.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/logic_compare.png" alt="… = … block" style="width: 215px;" loading="lazy" width="215" height="49">
+                            <p>Compares two values.</p>
+                            <p class="tip"><span>Tip:</span> Is the height greater than 100?</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/logic_operation.png" alt="… and … block" style="width: 219px;" loading="lazy" width="219" height="49">
+                            <p>Joins two conditions with “and” or “or”.</p>
+                            <p class="tip"><span>Tip:</span> Connected and battery above 50.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/logic_negate.png" alt="not … block" style="width: 134px;" loading="lazy" width="134" height="49">
+                            <p>Swaps true and false.</p>
+                            <p class="tip"><span>Tip:</span> Not connected.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/logic_boolean.png" alt="true block" style="width: 139px;" loading="lazy" width="139" height="49">
+                            <p>A true or false value.</p>
+                            <p class="tip"><span>Tip:</span> Set a flag to true.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/logic_null.png" alt="null block" style="width: 81px;" loading="lazy" width="81" height="49">
+                            <p>An empty value. Python calls it None.</p>
+                            <p class="tip"><span>Tip:</span> Check if something has no value.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Loops -->
+                <section id="Loops">
+                    <h2 class="section-title"><span class="tile" style="--family: #DC77FB"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 3-3 3 3"/><path d="M13 18H7a2 2 0 0 1-2-2V6"/><path d="m22 15-3 3-3-3"/><path d="M11 6h6a2 2 0 0 1 2 2v10"/></svg></span>Loops</h2>
+                    <p class="intro">Repeat blocks without copying them.</p>
+                    <div class="cards">
+                        <article class="card">
+                            <img src="pyassets/controls_repeat_ext.png" alt="Repeat ( 4) times do … block" style="width: 220px;" loading="lazy" width="220" height="157">
+                            <p>Repeats blocks a set number of times.</p>
+                            <p class="tip"><span>Tip:</span> Repeat 4 times to fly a square.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/py_forever.png" alt="Repeat forever … block" style="width: 167px;" loading="lazy" width="167" height="142">
+                            <p>Repeats blocks until the program stops.</p>
+                            <p class="tip"><span>Tip:</span> Add a Wait inside it.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/controls_forEach.png" alt="for each item i in list … do … block" style="width: 289px;" loading="lazy" width="289" height="157">
+                            <p>Runs the blocks once for each item in a list.</p>
+                            <p class="tip"><span>Tip:</span> Draw a box round each face.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/controls_whileUntil.png" alt="repeat while … do … block" style="width: 231px;" loading="lazy" width="231" height="157">
+                            <p>Repeats blocks while something is true, or until it is.</p>
+                            <p class="tip"><span>Tip:</span> Repeat until the height is 150.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/controls_flow_statements.png" alt="break out of loop block" style="width: 263px;" loading="lazy" width="263" height="186">
+                            <p>Leaves a loop early, or skips to its next turn.</p>
+                            <p class="tip"><span>Tip:</span> Stop looping when a key is held.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/py_stop_program.png" alt="Stop the program block" style="width: 187px;" loading="lazy" width="187" height="69">
+                            <p>Ends the program, like the Stop button. Pluto lands first if it is flying.</p>
+                            <p class="tip"><span>Tip:</span> Put it under When key q is pressed.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Math -->
+                <section id="Math" class="long">
+                    <h2 class="section-title"><span class="tile" style="--family: #B8F25C"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></span>Math</h2>
+                    <p class="intro">Work with numbers.</p>
+                    <div class="cards">
+                        <article class="card">
+                            <img src="pyassets/math_number.png" alt="0 block" style="width: 79px;" loading="lazy" width="79" height="49">
+                            <p>A number you type in.</p>
+                            <p class="tip"><span>Tip:</span> Use it in any number space.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/math_arithmetic.png" alt="( 1) + ( 1) block" style="width: 214px;" loading="lazy" width="214" height="49">
+                            <p>Adds, subtracts, multiplies, divides or raises to a power.</p>
+                            <p class="tip"><span>Tip:</span> Height ÷ 100 gives metres.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/math_single.png" alt="square root ( 9) block" style="width: 236px;" loading="lazy" width="236" height="49">
+                            <p>Square root, absolute value, logarithms and more.</p>
+                            <p class="tip"><span>Tip:</span> The square root of 9 is 3.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/math_trig.png" alt="sin ( 45) block" style="width: 177px;" loading="lazy" width="177" height="49">
+                            <p>Sine, cosine, tangent and their inverses, in degrees.</p>
+                            <p class="tip"><span>Tip:</span> The sine of 90 is 1.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/math_constant.png" alt="π block" style="width: 97px;" loading="lazy" width="97" height="49">
+                            <p>A constant such as π, e or √2.</p>
+                            <p class="tip"><span>Tip:</span> Use π to work with circles.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/math_number_property.png" alt="( 1) is even block" style="width: 219px;" loading="lazy" width="219" height="49">
+                            <p>Checks if a number is even, odd, prime, whole, positive, negative or divisible by another.</p>
+                            <p class="tip"><span>Tip:</span> Do something on every even count.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/math_round.png" alt="round ( 3.1) block" style="width: 202px;" loading="lazy" width="202" height="49">
+                            <p>Rounds to the nearest whole number, or always up or down.</p>
+                            <p class="tip"><span>Tip:</span> 3.1 rounds to 3.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/math_on_list.png" alt="sum of list … block" style="width: 204px;" loading="lazy" width="204" height="49">
+                            <p>Gives the sum, smallest, largest or average of a list, and more.</p>
+                            <p class="tip"><span>Tip:</span> Average the last few heights.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/math_modulo.png" alt="remainder of ( 64) ÷ ( 10) block" style="width: 299px;" loading="lazy" width="299" height="49">
+                            <p>Gives what is left over after dividing.</p>
+                            <p class="tip"><span>Tip:</span> 64 ÷ 10 leaves 4.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="pyassets/math_constrain.png" alt="constrain ( 50) low ( 1) high ( 100) block" style="width: 400px;" loading="lazy" width="400" height="49">
+                            <p>Keeps a number between a low and a high limit.</p>
+                            <p class="tip"><span>Tip:</span> Keep a stick value in a safe range.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="pyassets/math_random_int.png" alt="random integer from ( 1) to ( 100) block" style="width: 363px;" loading="lazy" width="363" height="49">
+                            <p>Picks a random whole number between two limits.</p>
+                            <p class="tip"><span>Tip:</span> Pick 1 to 6, like a dice.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/math_random_float.png" alt="random fraction block" style="width: 174px;" loading="lazy" width="174" height="49">
+                            <p>Picks a random fraction between 0 and 1.</p>
+                            <p class="tip"><span>Tip:</span> Below 0.5 is a coin flip.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/math_atan2.png" alt="atan2 of X: ( 1) Y: ( 1) block" style="width: 274px;" loading="lazy" width="274" height="49">
+                            <p>Gives the angle to a point (X, Y), from -180 to 180 degrees.</p>
+                            <p class="tip"><span>Tip:</span> X 1 and Y 1 gives 45.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Variables -->
+                <section id="Variables">
+                    <h2 class="section-title"><span class="tile" style="--family: #A1B7FD"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21s-4-3-4-9 4-9 4-9"/><path d="M16 3s4 3 4 9-4 9-4 9"/><line x1="15" x2="9" y1="9" y2="15"/><line x1="9" x2="15" y1="9" y2="15"/></svg></span>Variables</h2>
+                    <p class="intro">Store values to use later. Click Create variable… and give it a name.</p>
+                    <div class="cards">
+                        <article class="card">
+                            <img src="pyassets/variables_set.png" alt="set height to … block" style="width: 237px;" loading="lazy" width="237" height="84">
+                            <p>Stores a value.</p>
+                            <p class="tip"><span>Tip:</span> Set height to Pluto’s height.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/math_change.png" alt="change count by ( 1) block" style="width: 273px;" loading="lazy" width="273" height="84">
+                            <p>Adds to a number you have stored.</p>
+                            <p class="tip"><span>Tip:</span> Change count by 1 each time.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/variables_get.png" alt="height block" style="width: 124px;" loading="lazy" width="124" height="49">
+                            <p>Gives the stored value.</p>
+                            <p class="tip"><span>Tip:</span> Print height.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Lists -->
+                <section id="Lists">
+                    <h2 class="section-title"><span class="tile" style="--family: #CDC8FF"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg></span>Lists</h2>
+                    <p class="intro">Keep many values together, in order.</p>
+                    <div class="cards">
+                        <article class="card">
+                            <img src="pyassets/lists_create_with.png" alt="create list with … … … block" style="width: 271px;" loading="lazy" width="271" height="117">
+                            <p>Makes a list. Use the gear to add or remove items.</p>
+                            <p class="tip"><span>Tip:</span> Make a list of directions to fly.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/lists_create_empty.png" alt="create empty list block" style="width: 179px;" loading="lazy" width="179" height="49">
+                            <p>Makes a list with nothing in it.</p>
+                            <p class="tip"><span>Tip:</span> Start with it, then add items.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/lists_append_custom.png" alt="Add … to the end of list … block" style="width: 304px;" loading="lazy" width="304" height="84">
+                            <p>Adds an item to the end of a list.</p>
+                            <p class="tip"><span>Tip:</span> Add the height each second.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/lists_range_custom.png" alt="Numbers from … to … block" style="width: 276px;" loading="lazy" width="276" height="49">
+                            <p>Makes a list of whole numbers. It stops before the last number.</p>
+                            <p class="tip"><span>Tip:</span> 1 to 4 gives 1, 2, 3.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/py_list_length.png" alt="length of … block" style="width: 163px;" loading="lazy" width="163" height="49">
+                            <p>Gives how many items a list has.</p>
+                            <p class="tip"><span>Tip:</span> Count the faces found.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/py_list_sort.png" alt="… sorted, smallest first block" style="width: 304px;" loading="lazy" width="304" height="49">
+                            <p>Gives a copy of the list in order, smallest or biggest first.</p>
+                            <p class="tip"><span>Tip:</span> 5, 1, 3 becomes 1, 3, 5.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Text -->
+                <section id="Text">
+                    <h2 class="section-title"><span class="tile" style="--family: #CDEBFF"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16"/><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"/><path d="M9 20h6"/></svg></span>Text</h2>
+                    <p class="intro">Work with words.</p>
+                    <div class="cards">
+                        <article class="card">
+                            <img src="pyassets/text.png" alt="“ ” block" style="width: 99px;" loading="lazy" width="99" height="49">
+                            <p>Words you type in.</p>
+                            <p class="tip"><span>Tip:</span> Use it in Print.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/text_combine_var.png" alt="Join “ ” and … block" style="width: 242px;" loading="lazy" width="242" height="49">
+                            <p>Joins some text and a value.</p>
+                            <p class="tip"><span>Tip:</span> “Height: ” and 85 gives Height: 85.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Conversion -->
+                <section id="Conversion">
+                    <h2 class="section-title"><span class="tile" style="--family: #FAFACD"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></span>Conversion</h2>
+                    <p class="intro">Change a value from one kind to another.</p>
+                    <div class="cards">
+                        <article class="card">
+                            <img src="pyassets/cast_int.png" alt="Whole number of … block" style="width: 223px;" loading="lazy" width="223" height="49">
+                            <p>Turns a value into a whole number. Anything after the point is dropped.</p>
+                            <p class="tip"><span>Tip:</span> 3.7 becomes 3.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/cast_float.png" alt="Decimal number of … block" style="width: 236px;" loading="lazy" width="236" height="49">
+                            <p>Turns a value into a decimal number.</p>
+                            <p class="tip"><span>Tip:</span> “2.5” becomes 2.5.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/cast_str.png" alt="Text of … block" style="width: 147px;" loading="lazy" width="147" height="49">
+                            <p>Turns a value into text.</p>
+                            <p class="tip"><span>Tip:</span> Use it to join a number to words.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/cast_bool.png" alt="True or false of … block" style="width: 229px;" loading="lazy" width="229" height="49">
+                            <p>Turns a value into true or false. Zero and empty text are false.</p>
+                            <p class="tip"><span>Tip:</span> 0 becomes false.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Console -->
+                <section id="Console">
+                    <h2 class="section-title"><span class="tile" style="--family: #E3E7FF"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 11 2-2-2-2"/><path d="M11 13h4"/><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/></svg></span>Console</h2>
+                    <p class="intro">Show messages and values in the Pluto Monitor.</p>
+                    <div class="cards pairs">
+                        <article class="card">
+                            <img src="pyassets/print_custom.png" alt="Print “ ” block" style="width: 166px;" loading="lazy" width="166" height="84">
+                            <p>Shows a message or a value.</p>
+                            <p class="tip"><span>Tip:</span> Print “ready” before take off.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/py_print_two.png" alt="Print “ height ” and ( 0) block" style="width: 313px;" loading="lazy" width="313" height="84">
+                            <p>Shows two values on one line.</p>
+                            <p class="tip"><span>Tip:</span> Print “height” and Pluto’s height.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Create Function -->
+                <section id="Function">
+                    <h2 class="section-title"><span class="tile" style="--family: #FE9AB2"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><path d="M9 17c2 0 2.8-1 2.8-2.8V10c0-2 1-3.3 3.2-3"/><path d="M9 11.2h5.7"/></svg></span>Create Function</h2>
+                    <p class="intro">Name a set of blocks once, then use it anywhere.</p>
+                    <div class="cards">
+                        <article class="card">
+                            <img src="pyassets/procedures_defnoreturn.png" alt="to do something … block" style="width: 226px;" loading="lazy" width="226" height="140">
+                            <p>Gives a name to a stack of blocks, so you can use it anywhere.</p>
+                            <p class="tip"><span>Tip:</span> Put a flight trick in one function.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/procedures_defreturn.png" alt="to work it out … return … block" style="width: 218px;" loading="lazy" width="218" height="164">
+                            <p>Gives a name to a stack of blocks that works out a value.</p>
+                            <p class="tip"><span>Tip:</span> Work out the average height.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/procedures_callnoreturn.png" alt="do something block" style="width: 159px;" loading="lazy" width="159" height="84">
+                            <p>Runs the function with this name.</p>
+                            <p class="tip"><span>Tip:</span> Call the same trick twice.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/procedures_callreturn.png" alt="work it out block" style="width: 134px;" loading="lazy" width="134" height="49">
+                            <p>Runs the function and gives its value.</p>
+                            <p class="tip"><span>Tip:</span> Print what it gives back.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Files and Messages -->
+                <section id="Files" class="long">
+                    <h2 class="section-title"><span class="tile" style="--family: #FACDDC"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/><path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z"/><path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"/></svg></span>Files and Messages</h2>
+                    <p class="intro">Split a big program into files. Add one with + above your blocks. Messages let the parts talk to each other.</p>
+                    <div class="cards">
+                        <article class="card">
+                            <img src="pyassets/py_use_file.png" alt="Use file camera block" style="width: 202px;" loading="lazy" width="202" height="84">
+                            <p>Lets this file use the functions and variables of another file.</p>
+                            <p class="tip"><span>Tip:</span> Keep your camera blocks in their own file.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/py_file_call.png" alt="Call camera › find tape block" style="width: 277px;" loading="lazy" width="277" height="84">
+                            <p>Runs a function from another file.</p>
+                            <p class="tip"><span>Tip:</span> Use the file first.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/py_file_call_value.png" alt="Call camera › biggest tape block" style="width: 300px;" loading="lazy" width="300" height="49">
+                            <p>Runs a function from another file and gives its value.</p>
+                            <p class="tip"><span>Tip:</span> Use the file first.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/py_file_get.png" alt="camera › tape count block" style="width: 249px;" loading="lazy" width="249" height="49">
+                            <p>Gives the value of a variable from another file.</p>
+                            <p class="tip"><span>Tip:</span> Read what the camera file found.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="pyassets/py_file_set.png" alt="Set camera › tape count to ( 0) block" style="width: 360px;" loading="lazy" width="360" height="84">
+                            <p>Changes a variable in another file.</p>
+                            <p class="tip"><span>Tip:</span> Set a target for the other file.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/py_send_message.png" alt="Send message ready block" style="width: 246px;" loading="lazy" width="246" height="84">
+                            <p>Starts every When I receive block with this message, in any file. The next blocks run at once.</p>
+                            <p class="tip"><span>Tip:</span> Tell the camera file to start.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="pyassets/py_send_message_wait.png" alt="Send message ready and wait block" style="width: 315px;" loading="lazy" width="315" height="84">
+                            <p>Sends a message, then waits until every block it started has finished.</p>
+                            <p class="tip"><span>Tip:</span> Take a photo, then fly on.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/py_wait_message.png" alt="Wait until message ready block" style="width: 277px;" loading="lazy" width="277" height="84">
+                            <p>Waits here until some part of the program sends this message.</p>
+                            <p class="tip"><span>Tip:</span> Wait until connected, then fly.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/py_when_receive.png" alt="When I receive ready block" style="width: 247px;" loading="lazy" width="247" height="89">
+                            <p>Runs the blocks under it each time this message is sent.</p>
+                            <p class="tip"><span>Tip:</span> Show the live video when connected.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Camera -->
+                <section id="Camera" class="long">
+                    <h2 class="section-title"><span class="tile" style="--family: #FF96E1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></svg></span>Camera</h2>
+                    <p class="intro">See, record and save what the camera sees. Set up the camera before you use the camera blocks.</p>
+                    <div class="cards">
+                        <article class="card">
+                            <img src="pyassets/py_show_live_video.png" alt="Show the live video block" style="width: 199px;" loading="lazy" width="199" height="84">
+                            <p>Shows the Pluto camera’s video in the Camera panel. The next blocks run at once.</p>
+                            <p class="tip"><span>Tip:</span> Put it before Take off.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="pyassets/py_show_picture.png" alt="Show picture in the Camera panel block" style="width: 358px;" loading="lazy" width="358" height="90">
+                            <p>Shows a picture in the Camera panel.</p>
+                            <p class="tip"><span>Tip:</span> Draw on the picture first.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="pyassets/py_record_video.png" alt="Record the live video to “ flight.mkv ” block" style="width: 388px;" loading="lazy" width="388" height="84">
+                            <p>Saves the video in the project’s folder until the program ends.</p>
+                            <p class="tip"><span>Tip:</span> Record a whole flight.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/py_camera_name.png" alt="camera name block" style="width: 147px;" loading="lazy" width="147" height="49">
+                            <p>Gives the name of the camera picked in the Run bar.</p>
+                            <p class="tip"><span>Tip:</span> Print it to check your camera.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/plutocam_if_connected.png" alt="If the camera is set up … block" style="width: 215px;" loading="lazy" width="215" height="157">
+                            <p>Runs the blocks inside only if the camera was set up.</p>
+                            <p class="tip"><span>Tip:</span> Put Take a photo inside.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="pyassets/plutocam_connect.png" alt="Set up camera at 192.168.0.1 command port 8065 video port 7065 block" style="width: 606px;" loading="lazy" width="606" height="84">
+                            <p>Gets the camera ready at this address.</p>
+                            <p class="tip"><span>Tip:</span> The numbers shown suit most Pluto cameras.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/pluto_is_cam_connected.png" alt="Camera is connected block" style="width: 227px;" loading="lazy" width="227" height="49">
+                            <p>True when the camera connection is working.</p>
+                            <p class="tip"><span>Tip:</span> Check it before you take a photo.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="pyassets/plutocam_set_time.png" alt="Set camera clock to this computer&#x27;s time block" style="width: 357px;" loading="lazy" width="357" height="84">
+                            <p>Copies this computer’s time to the camera.</p>
+                            <p class="tip"><span>Tip:</span> Run it once so photos get the right date.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/plutocam_restart_wifi.png" alt="Restart camera Wi-Fi block" style="width: 214px;" loading="lazy" width="214" height="84">
+                            <p>Turns the camera’s Wi-Fi off and on again.</p>
+                            <p class="tip"><span>Tip:</span> Use it after you change the Wi-Fi name.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/plutocam_sd_status.png" alt="Camera SD card is ready block" style="width: 249px;" loading="lazy" width="249" height="49">
+                            <p>True when the camera’s SD card is in and working.</p>
+                            <p class="tip"><span>Tip:</span> Check it before you record.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="pyassets/plutocam_sd_free.png" alt="Free space on camera SD card in MB block" style="width: 318px;" loading="lazy" width="318" height="49">
+                            <p>Gives the free space on the SD card, in MB.</p>
+                            <p class="tip"><span>Tip:</span> Print it before a long recording.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/plutocam_sd_format.png" alt="Erase camera SD card Deletes every photo and video on it. block" style="width: 266px;" loading="lazy" width="266" height="118">
+                            <p>Deletes every photo and video on the SD card. You cannot undo this.</p>
+                            <p class="tip"><span>Tip:</span> Copy your files first.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/plutocam_take_picture.png" alt="Take a photo block" style="width: 150px;" loading="lazy" width="150" height="84">
+                            <p>Takes a photo with Pluto’s camera.</p>
+                            <p class="tip"><span>Tip:</span> Wait a second so Pluto is steady.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/plutocam_take_photo_save.png" alt="Take a photo and save it as … block" style="width: 280px;" loading="lazy" width="280" height="84">
+                            <p>Takes a photo and saves it on this computer with the name you give.</p>
+                            <p class="tip"><span>Tip:</span> Use a name like photo.jpg.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="pyassets/plutocam_download.png" alt="Copy … from the camera to … block" style="width: 312px;" loading="lazy" width="312" height="84">
+                            <p>Copies a file from the SD card to this computer.</p>
+                            <p class="tip"><span>Tip:</span> video1.mp4 to flight.mp4.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="pyassets/plutocam_record.png" alt="Start recording to the SD card block" style="width: 318px;" loading="lazy" width="318" height="84">
+                            <p>Starts or stops recording on the SD card.</p>
+                            <p class="tip"><span>Tip:</span> Start, wait 5, stop makes a 5-second video.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="pyassets/plutocam_stream.png" alt="Start the video stream Keeps streaming. Blocks below it won&#x27;t run. block" style="width: 312px;" loading="lazy" width="312" height="118">
+                            <p>Starts or stops live video. After Start, the blocks below it do not run.</p>
+                            <p class="tip"><span>Tip:</span> Put Start last.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/plutocam_video_config.png" alt="Set camera HD true flip false block" style="width: 243px;" loading="lazy" width="243" height="84">
+                            <p>Turns HD on or off, and flips the picture.</p>
+                            <p class="tip"><span>Tip:</span> Flip it if the video is upside down.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="pyassets/plutocam_wifi_config.png" alt="Set camera Wi-Fi name SSID password dronaaviation channel 1 Takes effect when the camera restarts. block" style="width: 592px;" loading="lazy" width="592" height="118">
+                            <p>Changes the camera’s Wi-Fi name, password and channel.</p>
+                            <p class="tip"><span>Tip:</span> Restart the camera Wi-Fi after it.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Vision -->
+                <section id="Vision" class="long">
+                    <h2 class="section-title"><span class="tile" style="--family: #7DFAE1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></svg></span>Vision</h2>
+                    <p class="intro">Work with camera pictures: colours, shapes, faces and people. Add OpenCV vision in Add-ons first.</p>
+                    <div class="cards">
+                        <article class="card">
+                            <img src="pyassets/vision_size.png" alt="width of picture block" style="width: 253px;" loading="lazy" width="253" height="63">
+                            <p>Gives the width or height of a picture, in pixels.</p>
+                            <p class="tip"><span>Tip:</span> Half the width is the middle.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/vision_copy.png" alt="copy of picture block" style="width: 212px;" loading="lazy" width="212" height="63">
+                            <p>Makes a copy to draw on, so the first picture stays clean.</p>
+                            <p class="tip"><span>Tip:</span> Draw on the copy, save the first one.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="pyassets/vision_resize.png" alt="picture resized to ( 320) × ( 240) block" style="width: 402px;" loading="lazy" width="402" height="63">
+                            <p>Stretches a picture to this many pixels wide and high.</p>
+                            <p class="tip"><span>Tip:</span> Small pictures are faster to check.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/vision_scale.png" alt="picture scaled by ( 0.5) block" style="width: 305px;" loading="lazy" width="305" height="63">
+                            <p>Makes a picture bigger or smaller and keeps its shape.</p>
+                            <p class="tip"><span>Tip:</span> 0.5 is half the size.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/vision_mirror.png" alt="picture mirrored block" style="width: 228px;" loading="lazy" width="228" height="63">
+                            <p>Flips a picture left to right, like a mirror.</p>
+                            <p class="tip"><span>Tip:</span> Use it with a laptop camera.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/vision_gray.png" alt="picture in grayscale block" style="width: 251px;" loading="lazy" width="251" height="63">
+                            <p>Takes away the colour, leaving light and dark.</p>
+                            <p class="tip"><span>Tip:</span> A red ball becomes a grey ball.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="pyassets/vision_blur.png" alt="picture blurred a little block" style="width: 325px;" loading="lazy" width="325" height="63">
+                            <p>Smooths a picture, so tiny specks do not matter.</p>
+                            <p class="tip"><span>Tip:</span> Blur before you look for edges.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/vision_edges.png" alt="edges in picture block" style="width: 217px;" loading="lazy" width="217" height="63">
+                            <p>Draws white lines where light changes sharply to dark.</p>
+                            <p class="tip"><span>Tip:</span> See the outline of tape on a floor.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="pyassets/vision_crop.png" alt="picture cropped to box … block" style="width: 319px;" loading="lazy" width="319" height="63">
+                            <p>Gives only the part of a picture inside a box.</p>
+                            <p class="tip"><span>Tip:</span> Crop to just a face.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="pyassets/vision_open_file.png" alt="picture from file “ captures/photo.jpg ” block" style="width: 403px;" loading="lazy" width="403" height="49">
+                            <p>Opens a photo from the project’s folder.</p>
+                            <p class="tip"><span>Tip:</span> Test your program without a drone.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="pyassets/vision_save_photo.png" alt="Save photo of picture named “ photo ” in captures/ block" style="width: 544px;" loading="lazy" width="544" height="90">
+                            <p>Saves a picture in the captures folder, with the date and time in its name.</p>
+                            <p class="tip"><span>Tip:</span> Save one when you see a face.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/vision_show_grid.png" alt="Show pictures … in a grid block" style="width: 276px;" loading="lazy" width="276" height="84">
+                            <p>Shows several pictures at once, two to a row.</p>
+                            <p class="tip"><span>Tip:</span> Compare the picture with its mask.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="pyassets/vision_colour_mask.png" alt="where white is in picture block" style="width: 318px;" loading="lazy" width="318" height="63">
+                            <p>Gives a black and white picture that is white where the colour is.</p>
+                            <p class="tip"><span>Tip:</span> Find white tape on a floor.</p>
+                        </article>
+                        <article class="card full">
+                            <img src="pyassets/vision_colour_mask_hsv.png" alt="where colour is H ( 0) to ( 179) S ( 0) to ( 70) V ( 180) to ( 255) in picture block" style="width: 832px;" loading="lazy" width="832" height="63">
+                            <p>Finds your own colour range. H is the colour, S is how strong it is and V is how bright.</p>
+                            <p class="tip"><span>Tip:</span> Use it when the ready-made colours miss.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="pyassets/vision_find_shapes.png" alt="shapes in mask … bigger than ( 800) pixels block" style="width: 435px;" loading="lazy" width="435" height="49">
+                            <p>Finds the white shapes in a mask, biggest first. Smaller ones are left out.</p>
+                            <p class="tip"><span>Tip:</span> 800 skips the specks.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/vision_shape_area.png" alt="area of shape … block" style="width: 196px;" loading="lazy" width="196" height="49">
+                            <p>Gives how many pixels a shape covers.</p>
+                            <p class="tip"><span>Tip:</span> A bigger area is often closer.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/vision_shape_box.png" alt="box around shape … block" style="width: 228px;" loading="lazy" width="228" height="49">
+                            <p>Gives the smallest box that a shape fits in.</p>
+                            <p class="tip"><span>Tip:</span> Use it to find the middle of the tape.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="pyassets/vision_find_faces.png" alt="find faces in picture strictness ( 5) block" style="width: 426px;" loading="lazy" width="426" height="63">
+                            <p>Gives a box around each face, eye or smile. Higher strictness means fewer mistakes.</p>
+                            <p class="tip"><span>Tip:</span> Use 5 for faces and 20 for smiles.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="pyassets/vision_find_people.png" alt="find people in picture sureness ( 0.3) block" style="width: 406px;" loading="lazy" width="406" height="63">
+                            <p>Gives a box around each person, left to right.</p>
+                            <p class="tip"><span>Tip:</span> 0.3 finds most people.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/vision_box_get.png" alt="centre x of box … block" style="width: 252px;" loading="lazy" width="252" height="49">
+                            <p>Gives a number about a box: its centre, edges, size and more.</p>
+                            <p class="tip"><span>Tip:</span> Centre x tells you left or right.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="pyassets/vision_box_side.png" alt="box … is in the left of picture block" style="width: 423px;" loading="lazy" width="423" height="63">
+                            <p>True when a box is in the left, middle or right of the picture.</p>
+                            <p class="tip"><span>Tip:</span> If the tape is on the left, move left.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="pyassets/vision_draw_box.png" alt="Draw box … on picture in green block" style="width: 420px;" loading="lazy" width="420" height="90">
+                            <p>Draws a box on a picture.</p>
+                            <p class="tip"><span>Tip:</span> Draw each face’s box in green.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="pyassets/vision_draw_outline.png" alt="Draw outline of shape … on picture in green block" style="width: 508px;" loading="lazy" width="508" height="90">
+                            <p>Draws around the edge of a shape.</p>
+                            <p class="tip"><span>Tip:</span> Show the tape you found.</p>
+                        </article>
+                        <article class="card full">
+                            <img src="pyassets/vision_draw_text.png" alt="Write “ Hello ” on picture at x ( 10) y ( 30) in white readable on any picture block" style="width: 895px;" loading="lazy" width="895" height="90">
+                            <p>Writes words on a picture at x, y.</p>
+                            <p class="tip"><span>Tip:</span> x 10, y 30 is the top left.</p>
+                        </article>
+                        <article class="card full">
+                            <img src="pyassets/vision_draw_line.png" alt="Draw line on picture from x ( 0) y ( 0) to x ( 100) y ( 100) in green block" style="width: 766px;" loading="lazy" width="766" height="90">
+                            <p>Draws a straight line between two points.</p>
+                            <p class="tip"><span>Tip:</span> From the middle to the tape.</p>
+                        </article>
+                        <article class="card full">
+                            <img src="pyassets/vision_draw_circle.png" alt="Draw circle on picture at x ( 100) y ( 100) size ( 10) in green block" style="width: 691px;" loading="lazy" width="691" height="90">
+                            <p>Draws a circle around a point. Size is its radius in pixels.</p>
+                            <p class="tip"><span>Tip:</span> Size 5 marks a fingertip.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/vision_colour.png" alt="green block" style="width: 131px;" loading="lazy" width="131" height="49">
+                            <p>A colour to draw with.</p>
+                            <p class="tip"><span>Tip:</span> Use it in any Draw block.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Gestures -->
+                <section id="Gestures">
+                    <h2 class="section-title"><span class="tile" style="--family: #FAB49B"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></span>Gestures</h2>
+                    <p class="intro">Control Pluto with hand signs. Add OpenCV vision and MediaPipe gestures in Add-ons first.</p>
+                    <div class="cards">
+                        <article class="card wide">
+                            <img src="pyassets/gestures_seen.png" alt="hand sign Victory ✌ seen in picture sureness ( 0.6) block" style="width: 591px;" loading="lazy" width="591" height="63">
+                            <p>True when a hand makes the sign you pick.</p>
+                            <p class="tip"><span>Tip:</span> Take off on a thumb up.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/gestures_name.png" alt="hand sign in picture block" style="width: 241px;" loading="lazy" width="241" height="63">
+                            <p>Gives the name of the hand sign, or None.</p>
+                            <p class="tip"><span>Tip:</span> Print it to learn the names.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/gestures_hands.png" alt="number of hands in picture block" style="width: 294px;" loading="lazy" width="294" height="63">
+                            <p>Gives how many hands are in the picture, up to 2.</p>
+                            <p class="tip"><span>Tip:</span> Land when it sees two hands.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="pyassets/gestures_point.png" alt="x of index tip in picture block" style="width: 355px;" loading="lazy" width="355" height="63">
+                            <p>Gives where a fingertip or the wrist is, in pixels. It is -1 without a hand.</p>
+                            <p class="tip"><span>Tip:</span> Steer with your index finger.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/gestures_draw.png" alt="Draw the hands on picture block" style="width: 293px;" loading="lazy" width="293" height="90">
+                            <p>Draws the points of each hand and the lines between them.</p>
+                            <p class="tip"><span>Tip:</span> Check what the camera sees.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Objects -->
+                <section id="Objects">
+                    <h2 class="section-title"><span class="tile" style="--family: #FAFF82"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>Objects</h2>
+                    <p class="intro">Find 80 kinds of everyday things. Add OpenCV vision and Ultralytics YOLO in Add-ons first. It is a big download.</p>
+                    <div class="cards">
+                        <article class="card wide">
+                            <img src="pyassets/objects_find.png" alt="find objects in picture sureness ( 0.4) block" style="width: 410px;" loading="lazy" width="410" height="63">
+                            <p>Gives a box around each thing it knows, with its name and how sure it is.</p>
+                            <p class="tip"><span>Tip:</span> 0.4 is a good start.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/objects_named.png" alt="only person in … block" style="width: 239px;" loading="lazy" width="239" height="49">
+                            <p>Keeps only the things with one name.</p>
+                            <p class="tip"><span>Tip:</span> Only the people.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/objects_names.png" alt="names of … block" style="width: 165px;" loading="lazy" width="165" height="49">
+                            <p>Gives the kinds of things found, each once, from A to Z.</p>
+                            <p class="tip"><span>Tip:</span> Print what is on your desk.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="pyassets/objects_draw.png" alt="Draw … on picture with labels block" style="width: 366px;" loading="lazy" width="366" height="90">
+                            <p>Draws a box around each thing, with its name and how sure it is.</p>
+                            <p class="tip"><span>Tip:</span> Show the picture after it.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Models -->
+                <section id="Models">
+                    <h2 class="section-title"><span class="tile" style="--family: #FAC8FF"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18V5"/><path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4"/><path d="M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5"/><path d="M17.997 5.125a4 4 0 0 1 2.526 5.77"/><path d="M18 18a4 4 0 0 0 2-7.464"/><path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517"/><path d="M6 18a4 4 0 0 1-2-7.464"/><path d="M6.003 5.125a4 4 0 0 0-2.526 5.77"/></svg></span>Models</h2>
+                    <p class="intro">Use a model you trained yourself, or a built-in one. Add yours under Models in Add-ons.</p>
+                    <div class="cards">
+                        <article class="card">
+                            <img src="pyassets/models_load.png" alt="load model (no model yet) block" style="width: 296px;" loading="lazy" width="296" height="49">
+                            <p>Gets a model ready to find things.</p>
+                            <p class="tip"><span>Tip:</span> Store it in a variable.</p>
+                        </article>
+                        <article class="card full">
+                            <img src="pyassets/models_find.png" alt="find objects in picture with load model (no model yet) sureness ( 0.4) block" style="width: 744px;" loading="lazy" width="744" height="63">
+                            <p>Gives a box around each thing the model finds.</p>
+                            <p class="tip"><span>Tip:</span> Use the Vision box and draw blocks on them.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Data Log -->
+                <section id="Datalog">
+                    <h2 class="section-title"><span class="tile" style="--family: #CDFAE1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg></span>Data Log</h2>
+                    <p class="intro">Save numbers while you fly and draw charts later. Add Data logging and charts in Add-ons first.</p>
+                    <div class="cards">
+                        <article class="card full">
+                            <img src="pyassets/datalog_start.png" alt="Start log “ flight.csv ” with columns create list with “ time ” “ height ” block" style="width: 736px;" loading="lazy" width="736" height="152">
+                            <p>Starts a new file with these column names.</p>
+                            <p class="tip"><span>Tip:</span> Use time and height.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="pyassets/datalog_add_row.png" alt="Add row … to log “ flight.csv ” block" style="width: 377px;" loading="lazy" width="377" height="84">
+                            <p>Adds one line to the log, in the order of its columns.</p>
+                            <p class="tip"><span>Tip:</span> Add seconds since Run and the height.</p>
+                        </article>
+                        <article class="card">
+                            <img src="pyassets/datalog_stop.png" alt="Stop log “ flight.csv ” block" style="width: 277px;" loading="lazy" width="277" height="84">
+                            <p>Closes the log, so you can open or chart it.</p>
+                            <p class="tip"><span>Tip:</span> Put it after landing.</p>
+                        </article>
+                        <article class="card wide">
+                            <img src="pyassets/datalog_chart.png" alt="Chart “ height ” against “ time ” from log “ flight.csv ” block" style="width: 635px;" loading="lazy" width="635" height="84">
+                            <p>Draws a line chart of two columns and saves it as a picture.</p>
+                            <p class="tip"><span>Tip:</span> Chart height against time.</p>
+                        </article>
+                    </div>
+                </section>
+
+            <footer>&copy; 2026 Drona Aviation.</footer>
+        </div>
+    </main>
+
+    <script>
+        // --- UI INTERACTION ---
+        const menuBtn = document.getElementById('menuBtn');
+        const sidebar = document.getElementById('sidebar');
+        let isManualScrolling = false;
+        let scrollTimeout;
+
+        const setMenu = (open) => {
+            sidebar.classList.toggle('open', open);
+            menuBtn.setAttribute('aria-expanded', open);
+        };
+        menuBtn.addEventListener('click', () => setMenu(!sidebar.classList.contains('open')));
+        document.getElementById('scrim').addEventListener('click', () => setMenu(false));
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
+        // Keep the current category in view in the block list
+        const railNav = sidebar.querySelector('nav');
+        const showInRail = (link) => {
+            const top = link.offsetTop - railNav.offsetTop;
+            if (top < railNav.scrollTop || top + link.offsetHeight > railNav.scrollTop + railNav.clientHeight) {
+                railNav.scrollTop = top - railNav.clientHeight / 2;
+            }
+        };
+
+        document.querySelectorAll('.sidebar-item').forEach(link => {
+            link.addEventListener('click', (e) => {
+                isManualScrolling = true;
+                clearTimeout(scrollTimeout);
+                document.querySelectorAll('.sidebar-item').forEach(li => li.classList.remove('active'));
+                link.classList.add('active');
+                setMenu(false);
+                scrollTimeout = setTimeout(() => { isManualScrolling = false; }, 1000);
+            });
+        });
+
+        // Precise Observer
+        const observerOptions = {
+            root: null,
+            rootMargin: '-10% 0px -85% 0px',
+            threshold: 0
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            if (isManualScrolling) return;
+            const visible = entries.filter(e => e.isIntersecting);
+            if (visible.length > 0) {
+                const closest = visible.reduce((prev, curr) => {
+                    return (Math.abs(curr.boundingClientRect.top) < Math.abs(prev.boundingClientRect.top) ? curr : prev);
+                });
+                const id = closest.target.getAttribute('id');
+                document.querySelectorAll('.sidebar-item').forEach(link => {
+                    const current = link.getAttribute('href') === `#${id}`;
+                    link.classList.toggle('active', current);
+                    if (current) showInRail(link);
+                });
+            }
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => observer.observe(section));
+
+        // --- PDF: the browser's print window has "Save as PDF" ---
+        function exportToPDF() {
+            window.print();
+        }
+    </script>
+
+</body>
+
+</html>

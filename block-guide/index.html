@@ -12,15 +12,23 @@
 <body>
 
     <aside id="sidebar" class="rail" aria-label="Guide contents">
-        <div class="brand">
+        <a href="../" class="brand">
             <img src="gbassets/logo.png" alt="">
             <div>
                 <h1>PlutoBlocks V4</h1>
                 <p>Master Guide V1</p>
             </div>
+        </a>
+        <div class="switch" role="navigation" aria-label="Books">
+            <a href="../">Projects</a>
+            <a href="./" aria-current="page">Guide book</a>
         </div>
-        <a href="../" class="book-link">&larr; Project book</a>
-        <p class="rail-label">Blocks</p>
+        <p class="switch-label">Block language</p>
+        <div class="switch" role="navigation" aria-label="Block language">
+            <a href="./" aria-current="page">C++</a>
+            <a href="python.html">Python</a>
+        </div>
+        <p class="rail-label">C++ blocks</p>
         <nav aria-label="Block categories">
             <a href="#Core" class="sidebar-item"><span class="tile" style="--family: #9C7EF1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 3-3 3 3"/><path d="M13 18H7a2 2 0 0 1-2-2V6"/><path d="m22 15-3 3-3-3"/><path d="M11 6h6a2 2 0 0 1 2 2v10"/></svg></span>Core Blocks</a>
             <a href="#LED" class="sidebar-item"><span class="tile" style="--family: #F9E04B"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></span>LED</a>
